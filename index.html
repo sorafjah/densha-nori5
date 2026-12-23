@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>電車に乗ろう｜駅に行ってから、改札を出るまで</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="駅に行ってから、降りた駅の改札を出るまでを練習できる、中学生向けの教材アプリ。きっぷ、ICカード、のりば選び、車内のマナー、駅員さんへの言い方まで。">
+<meta name="theme-color" content="#e9ede9">
+<meta property="og:type" content="website"><meta property="og:title" content="電車に乗ろう｜駅に行ってから、改札を出るまで"><meta property="og:description" content="きっぷ、ICカード、のりば選び、車内のマナー、駅員さんへの言い方まで練習できる、中学生向けの教材アプリ。">
+<meta property="og:url" content="https://sorafjah.github.io/densha-nori5/"><meta property="og:image" content="https://sorafjah.github.io/densha-nori5/ogp.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317264a'/%3E%3Crect x='7' y='5' width='18' height='19' rx='4' fill='%23fff'/%3E%3Crect x='10' y='8' width='12' height='7' rx='1.5' fill='%2317264a'/%3E%3Crect x='7' y='17' width='18' height='3' fill='%23e2562b'/%3E%3Cpath d='M11 24l-3 4M21 24l3 4' stroke='%23ffc93c' stroke-width='2.500' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>:root{--ink:#17264a;--sub:#4a5670;--bg:#e9ede9;--line:#c3cbd3;--or:#e2562b;--yel:#ffc93c;--gr:#1f7a55;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;width:100%}
+body{font-family:"BIZ UDPGothic","BIZ UDGothic","Hiragino Sans",sans-serif;color:var(--ink);background:var(--bg);touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;font-size:19px;line-height:1.9}
+.norb body{line-height:1.6}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible,g.hot:focus-visible .hit{outline:4px solid #2f6db5;outline-offset:2px}
+[hidden]{display:none!important}ul,ol{list-style:none}i,em{font-style:normal}
+ruby{ruby-align:center}rt{font-size:.5em;font-weight:400;line-height:1.1}
+.norb rt,.norb .srt{display:none}.w{display:inline-block}
+.art{display:block;width:100%;height:100%;overflow:visible}.art text{font-family:"BIZ UDGothic",monospace;white-space:pre}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:var(--st) var(--sr) var(--sb) var(--sl)}
+.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+/* 上の帯：いまやること */
+#bar{display:flex;align-items:center;gap:8px;padding:8px 14px;flex:none}
+#back{flex:none;width:52px;height:54px;border-radius:10px;background:#fff;border:2px solid var(--line);display:grid;place-items:center}
+#now{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:10px;padding:3px 14px 3px 6px;min-height:54px;font-weight:700;font-size:20px;line-height:1.55}
+.norb #now{line-height:1.35}
+#now b{flex:none;background:var(--yel);color:var(--ink);border-radius:7px;padding:8px 11px;font-size:16px;line-height:1.3}
+#tools{display:flex;gap:6px;flex:none}
+.hb,#talk{height:54px;border-radius:10px;font-weight:700;white-space:nowrap;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.3}
+.hb{min-width:60px;padding:0 6px;background:#fff;border:2px solid var(--line)}
+.hb .lb{font-size:12px}.hb s{text-decoration:none}.hb rt,#talk rt{display:none}.hb .ibx{height:26px;display:grid;place-items:center}.hb .ic{width:24px;height:24px}.aic{font-size:20px;line-height:1}
+.hb[aria-pressed=false]{background:#dfe4e6;color:var(--sub)}
+#talk{flex-direction:row;gap:6px;background:var(--yel);border:2px solid var(--ink);padding:0 12px 0 4px;font-size:16px}#talk svg{width:44px;height:44px;display:block}
+.desk #talk{display:none}
+#ver{position:fixed;right:calc(5px + var(--sr));bottom:calc(1px + var(--sb));font-size:9px;color:#6d7a8a;pointer-events:none;line-height:1}
+#toast{position:fixed;left:50%;top:84px;transform:translate(-50%,-20px);background:var(--ink);color:#fff;border-radius:10px;padding:6px 20px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:92vw}#toast.on{opacity:1;transform:translate(-50%,0)}
+#main{flex:1;min-height:0;display:flex}#main>.scroll:not(#panel){flex:1;min-width:0}
+/* 文と読み上げボタン */
+.ln{display:flex;align-items:flex-start;gap:8px}.ln p{flex:1;min-width:0}
+.spk{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center}.spk .ic{width:21px;height:21px}
+.spk.on{background:var(--ink);color:#fff;border-color:var(--ink)}.nospk .spk{display:none}
+.big{font-size:23px;font-weight:700}.big .spk{margin-top:3px}.reading{background:#fff0bf!important;color:var(--ink)!important;border-radius:6px;box-shadow:0 0 0 4px #fff0bf}
+.btn{min-height:52px;border-radius:12px;padding:5px 18px;font-weight:700;font-size:19px;line-height:1.6;display:flex;align-items:center;justify-content:center;gap:8px;border:2.5px solid var(--ink);background:#fff;text-align:center}
+.norb .btn{line-height:1.35}.btn.main{background:var(--ink);color:#fff;flex-direction:row-reverse}.btn .ic{width:22px;height:22px}
+.btn:active,.gate:active,.card:active,.opt:active,.cbtn:active,.hb:active,#talk:active,#back:active{transform:translateY(2px)}
+/* 最初の画面 */
+.homewrap{display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:20px;padding:6px 26px 18px}
+.plate{width:min(500px,86vw);height:auto;max-height:26vh;display:block}
+.gates{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:100%;max-width:1080px}
+.gate,.card{position:relative;background:#fff;border:3px solid var(--ink);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:10px}
+.th{width:100%;overflow:hidden;aspect-ratio:1000/560;border-bottom:3px solid var(--ink);pointer-events:none}.th .here{animation:none}
+.gate strong{font-size:clamp(23px,2.7vw,30px);line-height:1.85;padding-top:4px}.gate small{font-size:16px;color:var(--sub);line-height:1.7}
+.norb .gate strong{line-height:1.5}
+.adult{font-size:16px;font-weight:700;color:var(--sub);text-decoration:underline;text-underline-offset:5px;min-height:44px;padding:0 16px}
+.menuwrap{display:flex;padding:6px 18px 18px}.cards{display:grid;gap:14px;width:100%;max-width:1160px;margin:auto;grid-template-columns:repeat(5,1fr)}
+.cards.c3{grid-template-columns:repeat(3,1fr);max-width:1040px}.cards.c2{grid-template-columns:repeat(2,1fr);max-width:860px}
+.card strong{font-size:19px;line-height:1.8;padding:4px 6px 0}.card small{font-size:15px;line-height:1.65;color:var(--sub);padding:0 6px}.c3 strong,.c2 strong{font-size:24px}.c3 small,.c2 small{font-size:17px}
+.okm{position:absolute;right:6px;top:6px;background:var(--gr);color:#fff;border-radius:8px;font-size:14px;font-weight:700;padding:2px 10px;border:2px solid #fff;line-height:1.6}
+/* 絵と文 */
+.play{flex-direction:column;gap:8px;padding:0 14px 14px}
+.strip{display:flex;background:#fff;border-radius:10px;padding:5px 8px 3px}
+.strip li{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;font-size:14px;line-height:1.5;color:var(--sub)}
+.strip li::before{content:"";position:absolute;left:-50%;width:100%;top:12px;height:6px;background:var(--line)}.strip li:first-child::before{display:none}.strip .was::before,.strip .on::before{background:var(--or)}
+.strip i{position:relative;width:30px;height:30px;border-radius:50%;background:#fff;border:4px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:15px;line-height:1;color:var(--ink)}.strip i svg{width:18px;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.strip .was i{background:var(--or);border-color:var(--or)}.strip .on i{background:var(--yel);border-color:var(--ink);transform:scale(1.12)}.strip .on{color:var(--ink)}.strip b{white-space:nowrap}
+#stage{flex:1;min-height:0;position:relative;border-radius:14px;overflow:hidden;background:#f3f1ea;border:3px solid var(--ink)}
+#panel{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;background:#fff;border-radius:14px;padding:12px 18px;min-height:138px;max-height:46%}
+.ptx{flex:1 1 420px;min-width:0;display:grid;gap:8px}.pbt{flex:none;width:270px;display:grid;gap:8px}
+.opts{flex:1 1 100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.opts.col{grid-template-columns:1fr}
+.optw{display:flex;align-items:center;gap:6px}.opt{flex:1;min-width:0;min-height:54px;align-self:stretch;border:2.5px solid var(--ink);border-radius:12px;background:#fff;font-weight:700;font-size:18px;line-height:1.7;padding:4px 12px;text-align:left}.norb .opt{line-height:1.4}
+.opt.no{border:2.5px dashed #9aa4b0;color:var(--sub);background:#f1f3f4}.opt.hint{background:#fff0bf;box-shadow:0 0 0 4px var(--or)}.opt em{background:var(--ink);color:#fff;border-radius:6px;font-size:14px;padding:1px 8px;margin-right:8px;display:inline-block}
+.fb{display:flex;gap:8px;align-items:flex-start;background:#e9edf4;border-left:8px solid var(--ink);border-radius:8px;padding:5px 12px;font-size:18px;line-height:1.75}.fb.good{background:#e2f2e9;border-color:var(--gr)}.fb b{margin-right:6px}.fb p{flex:1}.norb .fb{line-height:1.5}
+.ch>.fb{flex:1 1 100%}
+.dots{display:flex;gap:6px}.dots i{flex:1;max-width:54px;height:8px;border-radius:4px;background:#d5dbe0}.dots .was{background:#f0a78f}.dots .on{background:var(--or)}
+.term{background:#e6eef8;border-radius:10px;padding:4px 14px 8px}.term small,.rem small{display:block;font-size:14px;font-weight:700;color:#2a568c}.term .ln{font-size:17px}.term b{margin-right:10px;font-size:19px}
+.qn{font-weight:700;font-size:20px;color:#a83f17}.qn small{color:var(--sub);font-size:16px}
+.rs{display:grid;grid-template-columns:repeat(9,1fr);gap:6px}.rs li>span{white-space:nowrap;font-size:12px;display:block}.rs b{white-space:nowrap}.rs li{border:2px solid var(--gr);border-radius:8px;text-align:center;font-size:14px;line-height:1.6;padding:3px 0;background:#e2f2e9}.rs b{display:block;font-size:15px}.rs .ag{border:2px dashed var(--sub);background:#fff}
+.rem{display:grid;gap:4px}.rem .ln{font-size:17px;line-height:1.7}
+/* 絵の中 */
+.hot{cursor:pointer;outline:none}.hit{fill:transparent}.hot.no .hit{fill:#e9ede9;opacity:.62}.hot.ok .hit{stroke:#1f7a55;stroke-width:7}
+.hr{fill:none;stroke:#e2562b;stroke-width:8}.here{pointer-events:none}.hb2{animation:bob 1.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px)}}
+.touch{animation:touch .5s ease-out}@keyframes touch{from{transform:translateY(160px)}}.popin{animation:pop .45s ease-out}@keyframes pop{from{transform:translateX(-120px);opacity:0}}
+.ring{animation:none}
+/* 駅員さんに話す */
+#sheet{position:absolute;left:var(--sl);right:var(--sr);bottom:var(--sb);top:calc(70px + var(--st));background:var(--bg);z-index:20;padding:0 14px 14px;display:flex}
+.tin{flex:1;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:16px 22px;display:flex;flex-direction:column;gap:14px;max-width:1080px;margin:0 auto}
+.foot{display:flex;gap:10px;margin-top:auto;padding-top:6px}.foot .btn{flex:1}.foot .main{flex:1.6}
+.cs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;flex:1;align-content:center}.cbtn{min-height:92px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;font-weight:700;font-size:19px;line-height:1.7;padding:6px 10px}
+.tsteps{display:flex;gap:6px}.tsteps li{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;background:#eceff1;color:var(--sub);font-size:16px;line-height:1.7;padding:3px 4px}.tsteps i{width:24px;height:24px;border-radius:50%;background:#fff;color:var(--ink);font-weight:700;font-size:14px;line-height:24px;text-align:center;flex:none}.tsteps .on{background:var(--yel);color:var(--ink)}.tsteps .was{background:#d5dbe0;color:var(--ink)}
+.d2{flex:1;display:flex;gap:22px;align-items:center}.dface{flex:none;width:200px;text-align:center}.dface svg{width:100%;background:#cfe6f2;border-radius:14px;display:block}.dr{flex:1;min-width:0;display:grid;gap:12px}
+.bigsay{background:#fff7dd;border:3px solid var(--ink);border-radius:14px;padding:10px 18px;font-size:26px;font-weight:700;line-height:1.95}.bigsay .spk{margin-top:7px}.reply{background:#cfe6f2;border-radius:14px;padding:12px 18px;font-size:23px;font-weight:700}
+.conf{margin:auto;flex:0 1 620px;gap:20px;padding:28px}
+/* 説明 */
+#intro{position:fixed;inset:0;background:rgba(23,38,74,.62);z-index:40;display:grid;place-items:center;padding:14px}
+.ibox{background:#fff;border-radius:18px;width:min(860px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden}
+.ih{display:flex;align-items:center;gap:16px;padding:10px 18px}.ih .dots{flex:1}.skip{min-height:44px;padding:0 16px;font-weight:700;border:2px solid var(--line);border-radius:10px}
+.iart{flex:0 1 auto;aspect-ratio:1000/520;min-height:0;overflow:hidden;background:#f3f1ea;pointer-events:none}.iart:has(.keys){aspect-ratio:auto;pointer-events:auto;overflow-y:auto}
+.itx{padding:12px 24px 20px;display:grid;gap:8px}.itx h2{font-size:26px;line-height:1.7}
+.keys{display:grid;gap:10px;padding:16px 24px}.keys li{display:flex;gap:16px;align-items:center;background:#fff;border-radius:10px;padding:5px 14px}.keys i{width:46px;height:46px;border-radius:10px;border:2px solid var(--ink);display:grid;place-items:center;flex:none}.keys li:first-child i{background:var(--yel)}.keys b{display:block;font-size:19px;line-height:1.6}.keys span{font-size:17px;line-height:1.6}
+/* 大人向け */
+.adultp{padding:0 14px 14px}.adultp article{background:#fff;border-radius:14px;padding:20px 28px 30px;max-width:920px;margin:auto;font-size:17px;-webkit-user-select:text;user-select:text}.adultp h2{font-size:21px;margin:18px 0 4px;border-left:7px solid var(--or);padding-left:12px}.adultp ol{list-style:decimal;padding-left:1.5em}
+.set{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0;font-weight:700}.stp{display:flex;align-items:center;gap:6px;flex:none}.stp input{width:88px;height:44px;font:inherit;font-size:20px;text-align:center;border:2px solid var(--ink);border-radius:8px;-webkit-user-select:text;user-select:text}.stp em{min-width:1.4em}.stp button{width:46px;height:44px;border:2px solid var(--ink);border-radius:8px;font-size:18px}
+table{border-collapse:collapse;width:100%;margin-top:6px}th,td{border:1px solid var(--line);padding:4px 10px;text-align:left;vertical-align:top}th{width:27%;background:#f1f4f5}.src{font-size:14px;line-height:1.7;list-style:disc;padding-left:1.3em;overflow-wrap:anywhere}.fine{font-size:14px;line-height:1.8;margin-top:10px;color:var(--sub)}
+.qtop{display:flex;align-items:center;gap:30px;padding:10px 30px}.qart{flex:1;aspect-ratio:1.5;border:3px solid var(--ink);border-radius:16px;overflow:hidden}.qtx{flex:1;display:grid;gap:14px}
+/* 縦向きのタブレット */
+@media (orientation:portrait){
+ .gates{grid-template-columns:1fr;max-width:640px;gap:14px}.gate{display:grid;grid-template-columns:48% 1fr;grid-template-rows:1fr 1fr;padding:0;text-align:left;justify-items:start}.gate .th{grid-row:1/3;border-bottom:0;border-right:3px solid var(--ink);height:100%}.gate strong{align-self:end;padding:0 0 0 20px;font-size:28px}.gate small{align-self:start;padding:0 8px 0 20px}
+ .cards{grid-template-columns:repeat(3,1fr)}.cards.c3{grid-template-columns:repeat(2,1fr)}.cards.c2{grid-template-columns:1fr;max-width:520px}
+ #bar{flex-wrap:wrap}#now{flex:1 1 60%;order:1}#back{order:0}#tools{order:2;flex:1 1 100%}.hb,#talk{flex:1}#talk{flex:1.8}#sheet{top:calc(132px + var(--st))}#toast{top:140px}
+ #panel{min-height:200px;max-height:52%}.pbt{flex:1 1 100%;width:auto;grid-auto-flow:column;grid-auto-columns:1fr}.ptx{flex-basis:100%}.opts{grid-template-columns:1fr}
+ .cs{grid-template-columns:repeat(2,1fr)}.d2{flex-direction:column;justify-content:center}.dface{width:170px}.dr{width:100%;flex:none}
+ .qtop{flex-direction:column;justify-content:center}.qart{flex:none;width:100%}.qtx{flex:none;width:100%}
+ .rs{grid-template-columns:repeat(5,1fr)}
+}
+/* スマホ */
+@media (orientation:portrait) and (max-width:500px){
+ body{font-size:16px;line-height:1.75}#bar{padding:6px 8px;gap:5px}#back{width:42px;height:46px}#now{min-height:46px;font-size:16px;gap:8px;padding-right:8px}#now b{font-size:13px;padding:6px 7px}
+ .hb,#talk{height:44px}.hb{min-width:0;padding:0 2px}.hb .lb{font-size:10px}.hb .ibx{height:22px}.hb .ic{width:20px;height:20px}#talk{font-size:12px;padding:0 6px 0 2px}#talk svg{width:32px;height:32px}#sheet{top:calc(110px + var(--st));padding:0 8px 8px}#toast{top:112px}
+ .play{padding:0 8px 8px;gap:6px}.strip b{display:none}.strip .on b{display:block;position:relative}.strip{padding:4px 2px 2px}.strip li{font-size:12px}.strip i{width:24px;height:24px;border-width:3px;font-size:12px}.strip li::before{top:10px;height:4px}
+ #panel{padding:9px 11px;min-height:150px;max-height:56%;gap:8px}.big{font-size:18px}.btn{font-size:16px;min-height:46px;padding:4px 8px}.opt{font-size:16px;min-height:46px}.fb{font-size:15px}.spk{width:36px;height:36px}.term .ln{font-size:15px}
+ .hb s{display:none}.hb[aria-pressed=false] .lb{text-decoration:line-through}#panel.ch,#panel.tm,#panel.res{max-height:68%}.opts{gap:6px}.opt{min-height:40px;padding:2px 10px}.th{aspect-ratio:1000/520}.d2{justify-content:flex-start}.dface svg{width:64px;margin:auto}.dface b{display:none}
+ .homewrap{padding:4px 12px 12px;gap:10px}.plate{width:70vw;max-height:17vh}.gates{gap:8px}.gate .th{height:auto}.gate strong{font-size:21px;padding-left:12px}.gate small{font-size:13px;padding-left:12px}.menuwrap{padding:4px 10px 10px}.cards{grid-template-columns:repeat(2,1fr);gap:9px}.card strong{font-size:16px}.card small{font-size:13px}
+ .tin{padding:10px 12px;gap:9px}.tsteps li{font-size:12px;flex-direction:column;gap:0}.cbtn{min-height:62px;font-size:16px}.cs{gap:8px}.dface{width:92px}.d2{gap:9px}.bigsay{font-size:19px;padding:6px 11px}.reply{font-size:18px}
+ .itx{padding:8px 14px 14px}.itx h2{font-size:20px}.keys{padding:8px 12px;gap:5px}.keys span{font-size:14px}.keys b{font-size:16px}.keys i{width:38px;height:38px}
+ .adultp article{padding:12px 14px;font-size:15px}.set{flex-wrap:wrap}.qtop{padding:8px 14px;gap:12px}.rs{grid-template-columns:repeat(3,1fr);gap:4px}.rs li{font-size:12px;padding:0}#panel.res .pbt{grid-auto-flow:row}#panel.res .btn{min-height:40px}
+}
+@media (orientation:landscape) and (max-height:500px){
+ body{font-size:15px;line-height:1.7}#bar{padding:4px 8px;gap:5px}#back{width:42px;height:40px}#now{min-height:40px;font-size:15px;gap:8px}#now b{font-size:12px;padding:5px 7px}.hb,#talk{height:40px}.hb{min-width:42px;padding:0 3px}.hb .lb{font-size:9px}.hb .ibx{height:20px}.hb .ic{width:18px;height:18px}#talk{font-size:0;padding:0 4px}#talk svg{width:34px;height:34px}
+ #sheet{top:calc(48px + var(--st));padding:0 8px 6px}#toast{top:52px}
+ .play{display:grid;grid-template-columns:1fr 252px;grid-template-rows:auto 1fr;gap:5px 7px;padding:0 8px 6px}#strip{grid-column:1/3}.strip{padding:2px}.strip li{font-size:10px;flex-direction:row;justify-content:center;gap:3px}.strip li::before{display:none}.strip i{width:18px;height:18px;border-width:2px;font-size:10px}.strip rt{display:none}
+ #stage{grid-row:2}#panel{grid-row:2;max-height:none;min-height:0;padding:7px 9px;align-content:safe center;gap:7px}.play:has(#strip[hidden]) #stage,.play:has(#strip[hidden]) #panel{grid-row:1/3}.ptx{flex-basis:100%;gap:5px}.pbt{flex:1 1 100%;width:auto;gap:5px}.opts{grid-template-columns:1fr;gap:5px}
+ .big{font-size:15px}.btn{min-height:38px;font-size:14px;padding:2px 8px}.opt{min-height:38px;font-size:14px}.fb{font-size:13px}.spk{width:35px;height:35px}.term .ln{font-size:13px}
+ .hb s{display:none}.hb[aria-pressed=false] .lb{text-decoration:line-through}.homewrap{gap:4px;padding:0 12px 4px}.plate{max-height:20vh}.gates{gap:10px;max-width:500px}.gate .th{aspect-ratio:1000/430}.gate{padding-bottom:4px}.gate strong{font-size:17px}.gate small{font-size:11px}.adult{min-height:36px;font-size:13px}.menuwrap{padding:2px 10px 8px}.cards{gap:8px}.card strong{font-size:13px}.card small{font-size:11px}.c3 strong,.c2 strong{font-size:17px}.c3 small,.c2 small{font-size:13px}.cards.c2{max-width:460px}
+ .tin{padding:7px 12px;gap:6px}.tsteps li{font-size:12px;padding:0}.tsteps i{width:18px;height:18px;line-height:18px;font-size:11px}.cbtn{min-height:44px;font-size:14px;padding:3px}.cs{gap:6px}.dface{width:84px}.d2{gap:10px}.dr{gap:6px}.bigsay{font-size:17px;padding:3px 10px}.reply{font-size:16px;padding:6px 10px}
+ .ibox{flex-direction:row;flex-wrap:wrap;width:min(640px,100%)}.ih{flex:1 1 100%;padding:4px 10px}.skip{min-height:36px}.iart{flex:1 1 52%;height:190px;aspect-ratio:auto}.itx{flex:1 1 40%;padding:6px 12px;align-content:center;gap:5px}.itx h2{font-size:17px}.keys{padding:4px 8px;gap:3px}.keys li{padding:1px 6px;gap:8px}.keys i{width:30px;height:30px}.keys b{font-size:13px}.keys span{font-size:11px;line-height:1.5}
+ .adultp article{padding:8px 16px;font-size:14px}.qtop{gap:14px;padding:4px 14px}.qtx{gap:7px}.rs{grid-template-columns:repeat(3,1fr);gap:3px}.rs li{font-size:10px}.rs b{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="bar">
+    <button type="button" id="back" aria-label="もどる" hidden></button>
+    <div id="now" role="status" aria-live="polite"><b>いま</b><span></span></div>
+    <div id="tools">
+      <button type="button" id="read" class="hb"><i class="ibx"></i><span class="lb"></span></button>
+      <button type="button" id="ruby" class="hb"><i class="ibx aic">あ</i><span class="lb"></span></button>
+      <button type="button" id="snd" class="hb"><i class="ibx"></i><span class="lb"></span></button>
+      <button type="button" id="help" class="hb"><i class="ibx"></i><span class="lb"></span></button>
+      <button type="button" id="talk"><i class="ibx"></i><span class="lb"></span></button>
+    </div>
+  </header>
+  <main id="main"></main>
+  <section id="sheet" hidden aria-label="駅員さんに話す"></section>
+</div>
+<div id="intro" hidden></div>
+<div id="toast" role="status"></div>
+<div id="ver">20261223k</div>
+<script>
+// ── ふりがな：書きことばの辞書から自動でつける。{漢字|かな} と書けば、その場だけ読みを変えられる ──
+const DICT_SRC=`後ろうし,ろ 光ひか 約やく 手洗てあら 不自由ふじゆう 元気げんき 何円なんえん 何時なんじ 大変たいへん 障害者しょうがいしゃ 数かず 部品ぶひん 拡大かくだい 帯おび 中央ちゅうおう 描か 幅はば 計算けいさん 数字すうじ 来たき,た 来てき,て 来まき,ま 来なこ,な 入れませんはい,れません 以内いない 用よう 映うつ 関東かんとう 方式ほうしき 順次じゅんじ 予定よてい 運賃箱うんちんばこ 携帯電話けいたいでんわ 携帯けいたい 混雑こんざつ 電源でんげん 時期じき 一緒いっしょ 距離きょり 条件じょうけん 扱あつか 申し出もう,し,で 前提ぜんてい 手数料てすうりょう 手続てつづ 規則きそく 東日本ひがしにほん 東武鉄道とうぶてつどう 近距離きんきょり 回収箱かいしゅうばこ 西日本にしにほん 九州きゅうしゅう 旅客りょかく 営業えいぎょう 第だい 条じょう 誤乗ごじょう 区間くかん 無賃むちん 送還そうかん 制度せいど 東急とうきゅう 電鉄でんてつ 快適かいてき 呼よ 近くちか,く 社しゃ 帽子ぼうし 棚たな 絶対ぜったい 放っほう,っ 休めるやす,める 目的地もくてきち 年齢ねんれい 通過つうか 揺ゆ 立場たちば 番号ばんごう 遠足えんそく 相手あいて 休日きゅうじつ 初乗はつの 額がく 実物じつぶつ 会場かいじょう 切符きっぷ 電車でんしゃ 駅えき 駅員えきいん 駅員さんえきいん,さん 駅名えきめい 駅前えきまえ 改札かいさつ 改札口かいさつぐち 路線図ろせんず 路線ろせん 鉄道てつどう 運賃うんちん 運賃表うんちんひょう 券売機けんばいき 精算せいさん 精算機せいさんき 残高ざんだか 専用せんよう 行き先い,き,さき 行き方い,き,かた 方面ほうめん 番線ばんせん 各駅停車かくえきていしゃ 各駅かくえき 停車ていしゃ 快速かいそく 普通ふつう 種別しゅべつ 種類しゅるい 時刻じこく 時刻表じこくひょう 発車はっしゃ 発車標はっしゃひょう 到着とうちゃく 終点しゅうてん 車内しゃない 車両しゃりょう 車いすくるま,いす 線路せんろ 点字てんじ 黄色きいろ 白線はくせん 内側うちがわ 外側そとがわ 階段かいだん 通路つうろ 出口でぐち 窓口まどぐち 優先席ゆうせんせき 乗の 乗りの,り 乗り場の,り,ば 乗り降りの,り,お,り 乗り越しの,り,こ,し 乗り過ごの,り,す,ご 乗客じょうきゃく 降お 過す 通とお 通り道とお,り,みち 通話つうわ 席せき 譲ゆず 並なら 閉し 閉と 鳴な 混こ 券けん 紙幣しへい 硬貨こうか 投入口とうにゅうぐち 千円札せんえんさつ 札さつ 小銭こぜに 遅れおく,れ 遅延証明書ちえんしょうめいしょ 遅延ちえん 証明書しょうめいしょ 証明しょうめい 整理券せいりけん 地域ちいき 公共交通機関こうきょうこうつうきかん 公共こうきょう 交通こうつう 徳とく 公徳心こうとくしん 前払まえばら 丁寧語ていねいご 丁寧ていねい 敬語けいご 国語こくご 公民こうみん 高齢者こうれいしゃ 障害しょうがい 視覚しかく 療育手帳りょういくてちょう 手帳てちょう 割引わりびき 介護者かいごしゃ 有人ゆうじん 無人駅むじんえき 図書館としょかん 映画館えいがかん 水族館すいぞくかん 体育館たいいくかん 植物園しょくぶつえん 博物館はくぶつかん 星見橋ほしみばし 風見の丘かざみ,の,おか こだま池こだま,いけ くるみ坂くるみ,ざか あんず町あんず,まち しずく浜しずく,はま ことり台ことり,だい 右みぎ 左ひだり 向かむ,か 青あお 赤あか 緑みどり 矢印やじるし 印しるし 足あし 足元あしもと 背せ 背中せなか 床ゆか 荷物にもつ 気分が悪きぶん,が,わる 具合ぐあい 杖つえ 反対はんたい 反対側はんたいがわ 逆ぎゃく 着つ 着きつ,き 財布さいふ 値段ねだん 選び直えら,び,なお 案内あんない 案内板あんないばん 放送ほうそう 車しゃ 車掌しゃしょう 非常ひじょう 非常停止ひじょうていし 停止ていし 知らせし,らせ 倒たお 段だん 段差だんさ 転ころ 走っはし,っ 急きゅう 係員かかりいん 係かかり 手順てじゅん 準備じゅんび 流れなが,れ 目印めじるし 両方りょうほう 往復おうふく 片道かたみち 定期券ていきけん 小学校しょうがっこう 機種きしゅ 回収かいしゅう 不足ふそく 足りた,り 足した,し 払はら 支払しはら 見送みおく 見本みほん 眠ねむ 寝ね 気づき,づ 座席ざせき 頼たの 伝え方つた,え,かた 音声おんせい 確認かくにん 目的地もくてきち 目的もくてき 建物たてもの 真ん中ま,ん,なか 正面しょうめん 順番じゅんばん 列れつ 両替りょうがえ 表おもて 裏うら 通信つうしん 開ひら 開くひら,く 開けあ,け 空あ 空けあ,け 無事ぶじ 一人ひとり 一人でひとり,で 一つひと,つ 事業者じぎょうしゃ 鉄道会社てつどうがいしゃ 国土交通省こくどこうつうしょう 磁気じき 乗車券じょうしゃけん 乗車じょうしゃ 車外しゃがい 歩き方ある,き,かた 並び方なら,び,かた 言い方い,い,かた 買い方か,い,かた 乗り方の,り,かた 入り方はい,り,かた 出方でかた 直前ちょくぜん 直接ちょくせつ 間違まちが 差し込さ,し,こ 自動改札機じどうかいさつき 改札機かいさつき 自動じどう 押さお,さ 遠とお 決き 決まりき,まり 規則きそく 場ば 一度いちど 払い戻はら,い,もど 発行はっこう 理解りかい 様子ようす 特別支援学校とくべつしえんがっこう 特別とくべつ 支援しえん 実習じっしゅう 校外こうがい 引率いんそつ 事前じぜん 学級がっきゅう 秒びょう 待ち時間ま,ち,じかん 地元じもと 最寄もよ 有効ゆうこう 期限きげん 年度ねんど 末まつ 児童じどう 小児しょうに 運賃表うんちんひょう 残ざん 引かひ,か 増ふ 減へ 助たす 腕うで 広ひろ 狭せま 列車れっしゃ 次発じはつ 先発せんぱつ 差出さしだ 忘れ物わす,れ,もの 落とし物お,とし,もの 届とど 探さが 保管ほかん 特徴とくちょう 黒くろ 白しろ 線せん 台だい 一人ひとり 二人ふたり 大人おとな 友だちとも,だち 今日きょう 明日あした 何回なんかい 何度なんど 何人なんにん 何なに 上手じょうず 本当ほんとう 本物ほんもの 本名ほんみょう 本人ほんにん
+送おく 広ひろ 投稿とうこう 写真しゃしん 写うつ 写り込うつりこ 個人情報こじんじょうほう 個人こじん 情報じょうほう 返信へんしん 返事へんじ 連絡れんらく 課金かきん 相談先そうだんさき 相談そうだん 練習中れんしゅうちゅう 練習用れんしゅうよう 練習れんしゅう 架空かくう 画面がめん
+見み 見方みかた 人ひと 考かんが 選えら 前まえ 後あと 先さき 言い 言葉ことば 話はな 聞き 書か 読よ 読み上げよ,み,あ,げ 知し 名前なまえ 名札なふだ 学校がっこう 中学校ちゅうがっこう 中学生ちゅうがくせい 小学生しょうがくせい 校門こうもん 町まち 町名ちょうめい 住所じゅうしょ 電話でんわ 電話番号でんわばんごう 番号ばんごう
+顔かお 体からだ 場所ばしょ 場面ばめん 位置情報いちじょうほう 位置いち 公開こうかい 公開範囲こうかいはんい 全体ぜんたい 全部ぜんぶ 全国ぜんこく 拡散かくさん 拡散希望かくさんきぼう 発信はっしん 発信元はっしんもと 肖像権しょうぞうけん 権利けんり 信しん 信用しんよう 用語ようご
+保存ほぞん 消け 残のこ 元もと 増ふ 数かぞ 数かず 回数かいすう 世界中せかいじゅう 世界せかい 家いえ 家の人いえ,の,ひと 家族かぞく 担任たんにん 先生せんせい 保健室ほけんしつ 部活ぶかつ 帰かえ 班はん 発表はっぴょう 絵え 気持きも 気き 文字もじ 文ぶん 受う 受け取うけと 受付うけつけ 夜よる 朝あさ
+会あ 知り合しりあ 秘密ひみつ 約束やくそく 返かえ 続つづ 断ことわ 何なに 方かた 方法ほうほう 使つか 使い方つかいかた 使いかたつか,いかた 自分じぶん 相手あいて 悪わる 悪口わるぐち 正ただ 正確せいかく 違ちが 同おな 別べつ 次つぎ 次々つぎつぎ 今いま 今度こんど 少すこ 多おお 大おお 大きおお,き 大切たいせつ 大事だいじ 小ちい 強つよ 好す 楽たの 思おも 思い出おも,い,で 伝つた 決き 出で 出すだ,す 出しだ,し 出るで,る 出たで,た 出なで,な 出てで,て
+買か 円えん 金きん お金お,かね 割合わりあい 必かなら 引ひ 限定げんてい 商品しょうひん 消費者しょうひしゃ 消費生活しょうひせいかつ 契約けいやく 未成年みせいねん 保護者ほごしゃ 同意どうい 支払しはら 料金りょうきん 無料むりょう 通話料つうわりょう 残ざん 財布さいふ
+広告こうこく 日付ひづけ 休やす 休みやす,み 確たし 急いそ 慌あわ 落ち着おちつ 落お 止と 待ま 時間じかん 間あいだ 用事ようじ 終お 始はじ 最初さいしょ 最後さいご 最近さいきん 説明せつめい 問題もんだい 答こた 正解せいかい 理由りゆう 結果けっか 状態じょうたい 態度たいど 道徳どうとく 安全あんぜん 安心あんしん 不安ふあん 心配しんぱい 危険きけん 危あぶ 怖こわ 困こま 助たす 助言じょげん 手て 手伝てつだ 指ゆび 声こえ 音おと 目め 口くち 心こころ 頭あたま 力ちから
+開ひら 押お 進すす 戻もど 飛と 動うご 動きうご,き 試ため 入はい 入れい,れ 入口いりぐち 入り口い,り,ぐち 触さわ 変か 作つく 作り直つくりなお 直なお 切き 切り取き,り,と 貼は 隠かく 載の 登録とうろく 設定せってい 表示ひょうじ 機能きのう 送信そうしん 受信じゅしん 新あたら 古ふる 特定とくてい 自動じどう 解決かいけつ 事例じれい 出典しゅってん 教科書きょうかしょ 授業じゅぎょう 技術ぎじゅつ 家庭かてい 分野ぶんや 生徒せいと 教室きょうしつ 目的もくてき 流なが 流れなが,れ 例れい 選択肢せんたくし 端末たんまつ 通信つうしん 記録きろく 氏名しめい 公的機関こうてききかん 公的こうてき 機関きかん 確認かくにん 参考さんこう 文部科学省もんぶかがくしょう 法務省ほうむしょう 警察けいさつ 警察庁けいさつちょう 消費者庁しょうひしゃちょう 総務省そうむしょう 子供こども 人権じんけん 緊急きんきゅう 都道府県とどうふけん 平日へいじつ 午前ごぜん 午後ごご 平成へいせい 令和れいわ 年末年始ねんまつねんし 年中無休ねんじゅうむきゅう
+実際じっさい 実在じつざい 団体だんたい 関係かんけい 似に 種たね 風かぜ 花はな 空そら 草くさ 度ど 回かい 枚まい 組くみ 件けん 目的地もくてきち 向む 向こうむ,こう 外そと 中なか 上うえ 下した 横よこ 近ちか 周まわ 周りまわ,り 側がわ 他ほか 仲なか 仲間なかま 仲良なかよ 仕組しく 仕方しかた 起お 起きお,き 気分きぶん 天気てんき 食た 食べ物た,べ,もの 犬いぬ 猫ねこ 本ほん 誕生日たんじょうび 趣味しゅみ 制服せいふく 背景はいけい 証拠しょうこ 不思議ふしぎ 偽にせ 偽名ぎめい 内容ないよう 意味いみ 意見いけん 質問しつもん 言い方い,い,かた 言い返いいかえ 謝あやま 許ゆる 責せ 泣な 笑わら 笑顔えがお 怒おこ 悲かな 苦くる 重おも 軽かる 早はや 速はや 遅おそ 長なが 短みじか 高たか 安やす 低ひく 同時どうじ 一度いちど 一番いちばん 一回いっかい 一いち 二に 三さん 四よん 毎日まいにち 毎回まいかい 週しゅう 昼ひる 名な 著作権ちょさくけん 無断むだん 勝手かって 撮と 撮影さつえい 姿すがた 紙かみ 図ず 字じ 色いろ 形かたち 線せん 点てん 丸まる 場合ばあい 時とき 事こと 物もの 者もの 所ところ 私わたし 君きみ 達たち 夢ゆめ 秋あき 冬ふゆ 春はる 夏なつ 雪ゆき 雨あめ 月つき 日ひ 火ひ 水みず 木き 土つち 会話かいわ 人形にんぎょう 初はじ 初めてはじ,めて 覚おぼ 忘わす 守まも 教おし 習なら 学まな 育そだ 集あつ 集まりあつ,まり 配くば 渡わた 持も 取と 置お 立た 座すわ 歩ある 走はし 遊あそ 休憩きゅうけい 深呼吸しんこきゅう 呼吸こきゅう 吸す 吐は 息いき 合あ 合わせあ,わせ 比くら 調しら 探さが 見つみ,つ 引用いんよう 含ふく 当あ 当直とうちょく 音声案内おんせいあんない 対応たいおう 緊張きんちょう 以外いがい 必要ひつよう 有料ゆうりょう 民法みんぽう 国くに 市し 県けん 村むら 村人むらびと 部分ぶぶん 部ぶ 生活せいかつ 生い 生まれう,まれ 性せい 可能かのう 能力のうりょく 番ばん 年とし 売う 専用せんよう 感かん 足た 請求せいきゅう 金額きんがく 親切しんせつ 分ぶん 通かよ 通常つうじょう 合図あいず 回目かいめ 外すはず,す 一部いちぶ 問もん 機械きかい 願ねが 警告けいこく 警告音けいこくおん 全員ぜんいん 用意ようい 各かく 犯罪被害者はんざいひがいしゃ 白書はくしょ 一覧いちらん 国民生活こくみんせいかつ 子どもこ,ども 版はん 二人組ふたりぐみ 相談室そうだんしつ 昼休ひるやす 階かい 表現ひょうげん 腹はら 行い 来く 順番じゅんばん 失敗しっぱい 糸いと 毛け 顔写真かおじゃしん 台だい 本人確認ほんにんかくにん 画像がぞう 動画どうが 制限せいげん 上限じょうげん 半分はんぶん 半はん 給食きゅうしょく 弁当べんとう 飲の 飲み物の,み,もの 道みち 道具どうぐ 席せき 列れつ 主語しゅご 向きむ,き 横向よこむ 縦向たてむ 縦たて 校長こうちょう 校庭こうてい 運動会うんどうかい 美術部びじゅつぶ 美術びじゅつ 料理りょうり 音楽おんがく 地図ちず 絵文字えもじ 電車でんしゃ 駅えき 公園こうえん 店みせ 会社かいしゃ 仕事しごと 社会しゃかい 国民生活こくみんせいかつ 指導しどう 要領ようりょう 学習がくしゅう 解説かいせつ 編へん 合成ごうせい 音声おんせい 声だけこえ,だけ 運営うんえい 事務じむ 開発かいはつ 利用りよう 提供ていきょう 制作せいさく 許可きょか`;
+const KAN=/[\u4e00-\u9fff々]/;
+const DICT=new Map();let DMAX=1;
+for(const e of DICT_SRC.split(/\s+/)){
+  // 「友だちとも,だち」のようなカンマつきは、かなを含む見出し語（区切りごとに読みを当てる）
+  let m;
+  if(e.includes(',')){
+    const parts=e.split(',');
+    let i=0;while(i<parts[0].length&&parts[0].slice(i).length>0){const h=parts[0].slice(0,i+1),r=parts[0].slice(i+1);if(r&&!KAN.test(r)){const seg=h.match(/[\u4e00-\u9fff々]+|[^\u4e00-\u9fff々]+/g);const rd=[r,...parts.slice(1)];if(seg.length===rd.length&&seg.every((s,k)=>KAN.test(s)||s===rd[k])){m=[h,seg.map((s,k)=>KAN.test(s)?{t:s,r:rd[k]}:{t:s})];break}}i++}
+    if(!m){console.error('辞書',e);continue}
+  }else{const k=e.match(/^(.*[\u4e00-\u9fff々])([ぁ-んー]+)$/);if(!k){console.error('辞書',e);continue}
+    if(/[ぁ-ん]/.test(k[1])){// 送りがなをはさむ語（写り込うつりこ など）
+      const seg=k[1].match(/[\u4e00-\u9fff々]+|[ぁ-ん]+/g);const re=new RegExp('^'+seg.map(s=>KAN.test(s)?'(.+?)':s).join('')+'$');const x=k[2].match(re);if(!x){console.error('辞書',e);continue}let n=1;m=[k[1],seg.map(s=>KAN.test(s)?{t:s,r:x[n++]}:{t:s})];
+    }else m=[k[1],[{t:k[1],r:k[2]}]];}
+  if(!DICT.has(m[0]))DICT.set(m[0],m[1]);DMAX=Math.max(DMAX,m[0].length);
+}
+const tokCache=new Map();
+function toks(s){
+  s=String(s);if(tokCache.has(s))return tokCache.get(s);
+  const out=[];let i=0;const push=t=>{const l=out[out.length-1];if(l&&!l.r&&!t.r)l.t+=t.t;else out.push({...t})};
+  while(i<s.length){
+    if(s[i]==='{'&&s.indexOf('}',i)>0){const j=s.indexOf('}',i),[t,r]=s.slice(i+1,j).split('|');push({t,r,x:1});i=j+1;continue}
+    const num=s.slice(i).match(/^[0-9０-９]+(年|月|日|時間|時|分|秒)/);
+    if(num&&num[1]!=='時間'){push({t:num[0]});i+=num[0].length;continue}
+    const nin=s.slice(i).match(/^([0-9]+)人/);if(nin){push({t:nin[1]});push({t:'人',r:'にん',x:1});i+=nin[0].length;continue}
+    let hit=0;
+    for(let n=Math.min(DMAX,s.length-i);n>0;n--){const w=s.substr(i,n);if(DICT.has(w)){DICT.get(w).forEach(push);i+=n;hit=1;break}}
+    if(!hit){push({t:s[i]});i++}
+  }
+  tokCache.set(s,out);return out;
+}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// 文節らしい所でだけ折り返す（かな→漢字・カタカナ・「 の境目、句読点の後）
+function R(s){
+  const units=[];
+  for(const t of toks(s)){if(t.r)units.push({c:t.t,h:`<ruby>${esc(t.t)}<rt>${t.r}</rt></ruby>`});else for(const ch of t.t)units.push({c:ch,h:ch==='\n'?'<br>':esc(ch)})}
+  const chunks=[];let cur={c:'',h:''};
+  const flush=()=>{if(cur.c)chunks.push(cur);cur={c:'',h:''}};
+  units.forEach((u)=>{
+    if(u.c==='\n'){flush();chunks.push({c:'',h:'<br>',br:1});return}
+    const p=cur.c.slice(-1);
+    if(p){
+      const punct=/[、。！？]/.test(p)?!/[、。！？」』）]/.test(u.c):/[」』）]/.test(p)&&!/[、。！？」』）とのをにがはもでかよね]/.test(u.c);
+      const kana=/[ぁ-んー]/.test(p)&&/[\u4e00-\u9fffァ-ヶA-Z0-9「『（]/.test(u.c)&&!/^[「『（]?[おご]$/.test(cur.c)&&!(p==='ー'&&/[ァ-ヶ]/.test(u.c));
+      if(punct||kana)flush();
+    }
+    cur.c+=u.c;cur.h+=u.h;
+  });flush();
+  return chunks.map(k=>k.br?k.h:k.c.length<=14?`<span class="w">${k.h}</span>`:k.h).join('');
+}
+// 読み上げ用。読みがゆれやすい漢字は、ふりがなのほうを読ませる
+const AMB=/^(人|家|方|何|後|前|中|外|今日|明日|大人|一人|二人|開|金|他|上|下|種|側|間|元|数|班|市|私|止|空|町|出|入|体|本名|空|星見橋|風見|丘|浜|台|坂|池|1つ|方面)$/;
+const P=s=>toks(s).map(t=>t.r&&(AMB.test(t.t)||t.x)?t.r:t.t).join('').replace(/ICカード/g,'アイシーカード').replace(/IC/g,'アイシー').replace(/QR/g,'キューアール').replace(/([。！？、])\n/g,'$1').replace(/\n/g,'。').replace(/[「」『』（）]/g,' ').replace(/→/g,'、');
+const Yomi=s=>toks(s).map(t=>t.r||t.t).join('');
+
+// ── 絵の部品（すべてこのアプリのために描いたSVG） ──
+const C={ink:'#17264a',line:'#e2562b',yel:'#ffc93c',yelD:'#8a5a00',sky:'#cfe6f2',wall:'#f3f1ea',wall2:'#e4e1d6',floor:'#c9c6bb',floorD:'#b6b2a5',metal:'#dfe5ea',metalD:'#aab6c1',dark:'#2b3448',green:'#1f7a55',red:'#c23a2b',blue:'#2f6db5',led:'#ffb43a',glass:'#bfe0ee',white:'#fff',gray:'#7c8798'};
+// 駅と電車（すべて架空）
+const ST=['ことり台','くるみ坂','こだま池','星見橋','あんず町','風見の丘','しずく浜'];
+const HERE=2,RAPID=[0,2,4,6];
+const FARE=[0,170,170,210,240,240,240];
+const fareTo=(i,from=HERE)=>FARE[Math.abs(i-from)];
+const stopsAt=(kind,i)=>kind==='local'||RAPID.includes(i);
+const KIND={local:'各駅停車',rapid:'快速'};
+// 文字（ふりがなつき）。等幅の BIZ UDGothic で幅を計算する。max をこえるときは小さくする
+const cw=(t,z)=>[...t].reduce((a,c)=>a+(/[ -~]/.test(c)?.5:1)*z,0);
+function tx(s,x,y,z,{fill=C.ink,anchor='middle',w=700,max=0,rt=''}={}){
+  const T=toks(s);let W=T.reduce((a,t)=>a+cw(t.t,z),0);if(max&&W>max){z=z*max/W;W=max}
+  let p=anchor==='middle'?x-W/2:anchor==='end'?x-W:x,o='';
+  for(const t of T){const l=cw(t.t,z);o+=`<text x="${p.toFixed(1)}" y="${y}" font-size="${z.toFixed(1)}" textLength="${l.toFixed(1)}">${esc(t.t)}</text>`;if(t.r)o+=`<text class="srt" x="${(p+l/2).toFixed(1)}" y="${(y-z*.98).toFixed(1)}" font-size="${Math.max(z*.46,10).toFixed(1)}" text-anchor="middle" font-weight="400">${t.r}</text>`;p+=l}
+  return `<g class="stx" fill="${fill}" font-weight="${w}">${o}</g>`;
+}
+const rect=(x,y,w,h,f,r=0,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${e}/>`;
+// 画面の外まで続く帯（縦長でも横長でも、背景が切れない）
+const ext=(y,h,f)=>rect(-1600,y,4200,h,f);
+const move=(x,y,s,inner,id='')=>`<g ${id?`id="${id}"`:''} transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
+const SK=['#f3cfae','#eec39c','#dba77e','#f6d9bd'];
+const CASTS={
+  me:{skin:SK[0],hc:'#3a2c26',hair:'short',cl:'#2f6db5',lg:'#2b3448',bagc:'#e2a02b'},
+  a:{skin:SK[1],hc:'#5a3a28',hair:'bob',cl:'#c96a4a',lg:'#4a5568',skirt:1},
+  b:{skin:SK[2],hc:'#26262c',hair:'short',cl:'#5d8a66',lg:'#39424f'},
+  c:{skin:SK[3],hc:'#7a4a2b',hair:'pony',cl:'#8c6bb0',lg:'#46506a'},
+  d:{skin:SK[1],hc:'#2c2a33',hair:'side',cl:'#5b6470',lg:'#333b47',tie:1},
+  old:{skin:SK[0],hc:'#c9ccd1',hair:'bun',cl:'#a35c7a',lg:'#6a5f6d',cane:1,skirt:1},
+  staff:{skin:SK[1],hc:'#2c2a33',hair:'cap',cl:'#24407a',lg:'#1f2d52',tie:1}
+};
+// 人（足もとが 0,0。高さ約200）。v:'f' 前向き／'b' 後ろ向き
+function folk(who,o={}){
+  const p={...CASTS[who],v:'f',mood:'smile',arm:'',bag:'',...o},f=p.v==='f',S=p.skin,H=p.hc;
+  const dk=c=>`color-mix(in srgb,${c} 82%,#000)`;
+  const arm=(sx,mode)=>{const x=26*sx;const P={up:[[x,-120],[36*sx,-150],[33*sx,-200]],phone:[[x,-120],[42*sx,-104],[33*sx,-150]],fwd:[[x,-120],[34*sx,-96],[10*sx,-88]],out:[[x,-120],[44*sx,-104],[64*sx,-112]],'':[[x,-120],[33*sx,-96],[33*sx,-72]]}[mode]||[];
+    return `<path d="M${P[0]}L${P[1]}L${P[2]}" fill="none" stroke="${dk(p.cl)}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${P[2][0]}" cy="${P[2][1]}" r="8" fill="${S}"/>`};
+  const legs=p.skirt?`<path d="M-24-70H24L32-36H-32Z" fill="${p.lg}"/><path d="M-12-40V-8M12-40V-8" stroke="${S}" stroke-width="11"/>`:`<path d="M-13-72V-8M13-72V-8" stroke="${p.lg}" stroke-width="20"/>`;
+  const shoes=`<path d="M-25 0q0-12 12-12t11 12ZM2 0q-1-12 11-12t12 12Z" fill="#20242e"/>`;
+  const bagB=`<rect x="-24" y="-128" width="48" height="58" rx="13" fill="${p.bagc||'#e2a02b'}"/><rect x="-16" y="-98" width="32" height="22" rx="6" fill="${dk(p.bagc||'#e2a02b')}"/><path d="M-8-128q8-10 16 0" fill="none" stroke="${dk(p.bagc||'#e2a02b')}" stroke-width="4"/>`;
+  const strap=`<path d="M-15-134V-84M15-134V-84" stroke="${dk(p.bagc||'#e2a02b')}" stroke-width="7"/>`;
+  const torso=`<path d="M-28-126Q-16-138 0-138T28-126L27-66H-27Z" fill="${p.cl}"/>`;
+  const am=p.arm==='up'||p.arm==='phone'||p.arm==='out'?['',p.arm]:p.arm==='fwd'?['fwd','fwd']:['',''];
+  const hairB={short:'M-30-164Q-33-202 0-203T30-164L25-146Q0-138-25-146Z',bob:'M-33-160Q-36-203 0-204T33-160L34-136Q0-124-34-136Z',pony:'M-31-160Q-34-202 0-203T31-160Q30-146 20-140H-20Q-30-146-31-160Z',side:'M-31-160Q-34-202 0-203T31-160Q30-146 22-140H-22Q-30-146-31-160Z',bun:'M-31-160Q-34-201 0-202T31-160Q30-146 20-140H-20Q-30-146-31-160Z'};
+  const hairF={short:'M-30-164Q-33-202 0-203T30-164Q24-180 12-184-6-178-20-184-27-178-30-164Z',bob:'M-33-138Q-40-203 0-204T33-138L25-140Q28-176 14-184-4-176-20-184-29-172-25-140Z',pony:'M-30-162Q-33-202 0-203T30-162Q26-182 6-188-10-174-24-174-29-170-30-162Z',side:'M-30-164Q-34-203 0-204T30-164Q28-180 20-184-4-178-18-186-27-178-30-164Z',bun:'M-30-162Q-33-201 0-202T30-162Q24-184 0-186T-30-162Z'};
+  const cap=`<path d="M-32-176Q-34-204 0-206T32-176Z" fill="#1f3566"/><rect x="-33" y="-181" width="66" height="9" rx="4" fill="${f?C.line:'#1f3566'}"/>${f?`<path d="M-26-173Q0-160 26-173Z" fill="#131f3d"/><circle cx="0" cy="-190" r="5" fill="${C.yel}"/>`:''}`;
+  const extra=p.hair==='pony'?`<path d="M${f?22:0}-192q34 4 26 ${f?34:58}q-20-6-24-30Z" fill="${H}"/>`:p.hair==='bun'?`<circle cx="0" cy="-206" r="12" fill="${H}"/>`:'';
+  const eye={smile:'<path d="M-15-160q4-6 8 0M7-160q4-6 8 0"/>',normal:'<path d="M-11-163v5M11-163v5"/>',worry:'<path d="M-11-161v5M11-161v5M-17-170l8-3M17-170l-8-3"/>',sleep:'<path d="M-15-161q4 4 8 0M7-161q4 4 8 0"/>',talk:'<path d="M-11-163v5M11-163v5"/>'}[p.mood];
+  const mo={smile:'<path d="M-6-149q6 6 12 0"/>',normal:'<path d="M-4-147h8"/>',worry:'<path d="M-6-146q6-5 12 0"/>',sleep:'<path d="M-3-146h6"/>',talk:'<ellipse cx="0" cy="-147" rx="4" ry="4.6"/>'}[p.mood];
+  const head=f?`<circle cx="-29" cy="-162" r="5" fill="${S}"/><circle cx="29" cy="-162" r="5" fill="${S}"/><path d="M-28-168Q-28-196 0-196T28-168Q28-136 0-135T-28-168Z" fill="${S}"/>${p.hair==='cap'?`<path d="M-30-160Q-32-180-26-184H26Q32-180 30-160L25-172H-25Z" fill="${H}"/>`+cap:extra+`<path d="${hairF[p.hair]}" fill="${H}"/>`}<g fill="none" stroke="#2a2430" stroke-width="3" stroke-linecap="round">${eye}${mo}</g>`:
+    `<rect x="-9" y="-146" width="18" height="16" fill="${S}"/>${p.hair==='cap'?`<path d="${hairB.short}" fill="${H}"/>`+cap:`<path d="${hairB[p.hair]}" fill="${H}"/>`+extra}`;
+  const tie=f&&p.tie?`<path d="M-8-137L0-128 8-137Z" fill="#fff"/><path d="M0-129l5 6-3 26h-4l-3-26Z" fill="${C.line}"/>`:'';
+  const cane=p.cane?`<path d="M36-74V-2M36-74q0-9-10-8" fill="none" stroke="#7a4f2a" stroke-width="6" stroke-linecap="round"/>`:'';
+  const arms=arm(-1,am[0])+arm(1,am[1])+(p.arm==='phone'?`<rect x="26" y="-168" width="11" height="24" rx="3" fill="#20242e"/>`:'');
+  if(f)return `${p.bag==='b'?`<rect x="-32" y="-126" width="64" height="50" rx="12" fill="${dk(p.bagc||'#e2a02b')}"/>`:''}${legs}${shoes}${torso}${tie}${p.bag==='b'?strap:''}${p.bag==='f'?arms+bagB:arms}${cane}${head}`;
+  return `${legs}${shoes}${arms}${torso}${p.bag==='b'?bagB:p.bag==='f'?strap:''}${cane}${head}`;
+}
+// すわっている人（座面が 0,0）
+function sitter(who,o={}){const p={...CASTS[who],mood:'normal',...o};const top=folk(who,{...o,arm:o.arm||'fwd',lg:'transparent',skirt:0});
+  return `<svg x="-70" y="-146" width="140" height="146" viewBox="-70 -216 140 146" overflow="hidden">${top}</svg><path d="M-14 -4V20Q-14 26-14 32V66M14-4V20Q14 26 14 32V66" fill="none" stroke="${p.lg}" stroke-width="21" stroke-linejoin="round"/><path d="M-26 78q0-13 12-13t11 13ZM3 78q-1-13 11-13t12 13Z" fill="#20242e"/>`}
+const shadow=(x,y,r=34)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.22}" fill="#17264a" opacity=".16"/>`;
+const put=(who,x,y,s,o,id)=>move(x,y,s,shadow(0,0)+folk(who,o),id);
+// ボタンの絵
+const IC={back:'<path d="M15 5l-7 7 7 7"/>',next:'<path d="M9 5l7 7-7 7"/>',spk:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5ZM15.5 9.5q2.5 2.5 0 5M18 7q5 5 0 10"/>',mute:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5ZM16 9.5l5 5M21 9.5l-5 5"/>',note:'<path d="M9 18V6l10-2v11"/><ellipse cx="6.5" cy="18" rx="2.6" ry="2.1"/><ellipse cx="16.5" cy="15.5" rx="2.6" ry="2.1"/>',help:'<path d="M8.5 9a3.5 3.5 0 117 0c0 2.6-3.5 2.8-3.5 5.6M12 18.6v.1"/>',redo:'<path d="M5 12a7 7 0 107-7H7M10 2L7 5l3 3"/>',bulb:'<path d="M9 17h6M10 20h4M8 14a6 6 0 118 0q-1 1-1 3H9q0-2-1-3Z"/>',stop:'<rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/>',talk:'<path d="M4 5h16v11H11l-4 4v-4H4Z"/>',hand:'<path d="M9 12V5.500a1.500 1.500 0 013 0V11l5 1q2 .5 1.600 2.500L17.500 20H11L6.500 14.500q1-1.800 2.500-.5"/>'};
+const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const staffFace=(mood='smile')=>`<svg viewBox="-46 -212 92 92" aria-hidden="true">${folk('staff',{mood})}</svg>`;
+// 絵の中のおせるところ。here=「ここ」の印を出す
+const hot=(id,x,y,w,h,inner,label,{here,ok,no,r=16,hx,hy,up}={})=>`<g class="hot ${ok?'ok':''} ${no?'no':''}" role="button" tabindex="0" data-act="hot" data-arg="${id}" aria-label="${esc(label)}">${inner}<rect class="hit" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>${here&&!ok?`<g class="here"><rect class="hr" x="${x-7}" y="${y-7}" width="${w+14}" height="${h+14}" rx="${r+6}"/><g transform="translate(${hx??x+w/2} ${hy??(up?y+h+12:y-10)})"><g class="hb2"><path d="${up?'M-46 46h92v-36H12L0-6-12 10H-46Z':'M-46-46h92v36H12L0 6-12-10H-46Z'}" fill="${C.ink}" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><text y="${up?37:-19}" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">ここ</text></g></g></g>`:''}${ok?`<g transform="translate(${x+w-6} ${y+6})"><circle r="25" fill="${C.green}" stroke="#fff" stroke-width="4"/><path d="M-11 0l8 9 14-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>`:''}</g>`;
+
+// ── 場面（1000×520 が必ず見える範囲。背景はその外まで描いてある） ──
+const svg=(inner,label='',vb='0 0 1000 520')=>`<svg class="art" viewBox="${vb}" preserveAspectRatio="xMidYMid meet" role="${/data-act/.test(inner)?'group':'img'}" aria-label="${esc(label)}">${inner}</svg>`;
+const hall=()=>ext(-1500,1900,C.wall)+ext(-1500,1470,'#e7ebe6')+ext(400,1600,C.floor)+ext(400,8,C.floorD)+Array.from({length:27},(_,i)=>`<path d="M${-1600+i*150} 408L${-3300+i*280} 2000" stroke="${C.floorD}" stroke-width="3"/>`).join('')+ext(490,3,C.floorD)+ext(640,4,C.floorD);
+const sign=(x,y,w,h,f=C.ink)=>`<path d="M${x+40} ${y}V-900M${x+w-40} ${y}V-900" stroke="${C.metalD}" stroke-width="7"/>`+rect(x,y,w,h,f,10);
+const num=(n,x,y,r,f='#fff',t=C.ink)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/><text x="${x}" y="${y+r*.5}" font-size="${r*1.45}" font-weight="700" text-anchor="middle" fill="${t}">${n}</text>`;
+// 路線図。rows: 'fare' で運賃、'stops' で止まる駅
+function lineMap({dest,here=HERE,mode='',H={},x0=0,y0=0,title='こもれび線 路線図'}={}){
+  const X=i=>92+i*136,stops=mode==='stops',y=stops?218:238;let g=rect(20,14,960,492,'#fff',18)+rect(20,14,960,74,C.ink,18)+rect(20,60,960,28,C.ink)+tx(title,500,72,34,{fill:'#fff'});
+  if(stops){
+    const row=(yy,k,col)=>rect(X(0),yy-8,816,16,col,8)+ST.map((s,i)=>stopsAt(k,i)?`<circle cx="${X(i)}" cy="${yy}" r="20" fill="#fff" stroke="${col}" stroke-width="9"/>`:`<path d="M${X(i)-9} ${yy-26}h18" stroke="${col}" stroke-width="0"/>`).join('');
+    ST.forEach((s,i)=>{const d=i===dest,h=i===here;if(d||h)g+=rect(X(i)-62,112,124,370,d?'#fff0bf':'#e6eef8',14);g+=tx(s,X(i),170,29,{max:122})});
+    g+=row(262,'local',C.ink)+row(392,'rapid',C.line)+tx(KIND.local,36,224,24,{anchor:'start'})+tx(KIND.rapid,36,354,24,{anchor:'start',fill:'#b23c16'});
+    RAPID.length&&ST.forEach((s,i)=>{if(!stopsAt('rapid',i))g+=tx('通過',X(i),432,22,{fill:'#5a6478'})});
+    if(dest!=null)g+=tx('行き先',X(dest),470,24,{fill:C.yelD});g+=tx('いまの駅',X(here),470,24,{max:116});return g}
+  g+=rect(X(0),y-9,816,18,C.line,9);
+  ST.forEach((s,i)=>{const h=i===here,d=i===dest;let a=rect(X(i)-64,116,128,h||mode==='fare'?264:200,d?'#fff0bf':h?'#e6eef8':'transparent',14)+`<circle cx="${X(i)}" cy="${y}" r="25" fill="${h?C.ink:'#fff'}" stroke="${h?C.ink:C.line}" stroke-width="9"/><text x="${X(i)}" y="${y+10}" font-size="28" font-weight="700" text-anchor="middle" fill="${h?'#fff':C.ink}">${i+1}</text>`+tx(s,X(i),176,30,{max:124});
+    if(h)a+=tx('いまの駅',X(i),y+72,28,{max:120});else if(mode==='fare')a+=rect(X(i)-52,y+36,104,58,'#fff',10,`stroke="${C.ink}" stroke-width="3"`)+tx(`${fareTo(i)}`,X(i),y+77,34);
+    g+=H['s'+i]?hot('s'+i,X(i)-64,116,128,mode==='fare'?230:190,a,s,{...H['s'+i],up:1}):a});
+  g+=`<path d="M300 424H70m26-22l-28 22 28 22" fill="none" stroke="${C.gray}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`+tx('ことり台方面',314,436,30,{anchor:'start'})+`<path d="M700 470H930m-26-22l28 22-28 22" fill="none" stroke="${C.gray}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`+tx('しずく浜方面',686,482,30,{anchor:'end'});
+  if(mode==='fare')g+=tx('数字は、おとなの運賃（円）',960,410,23,{anchor:'end'});
+  return g}
+const sMap=o=>svg(hall()+lineMap(o),(o&&o.title)||'こもれび線の路線図');
+// お金と切符
+const coin=(v,x,y,r=34)=>{const f={500:['#e3c25a','#a07a1c'],100:['#d5dbe1','#808c99'],50:['#d5dbe1','#808c99'],10:['#cf8a56','#8a4f22']}[v];return `<g transform="translate(${x} ${y})"><circle r="${r}" fill="${f[0]}" stroke="${f[1]}" stroke-width="4"/><circle r="${r-8}" fill="none" stroke="${f[1]}" stroke-width="1.500"/>${v===50?`<circle cy="${-r*.35}" r="6" fill="${C.wall}" stroke="${f[1]}" stroke-width="2"/>`:''}<text y="${v===50?20:9}" font-size="25" font-weight="700" text-anchor="middle" fill="${C.ink}">${v}</text></g>`};
+const bill=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${rect(-62,-32,124,64,'#d9e4ee',5,`stroke="#5d7897" stroke-width="4"`)}${rect(-50,-21,100,42,'none',3,'stroke="#8ea6bf" stroke-width="2"')}<text y="11" font-size="31" font-weight="700" text-anchor="middle" fill="${C.ink}">1000</text></g>`;
+const ticket=(dest,x,y,s=1,id='',here=HERE)=>`<g ${id?`id="${id}"`:''} transform="translate(${x} ${y}) scale(${s})"><rect x="-66" y="-38" width="132" height="76" rx="5" fill="#ffe3cf" stroke="#b3552c" stroke-width="3"/>${tx('こだま池から',0,-13,16,{max:120})}${tx(fareTo(dest,here)+'円',0,27,25)}</g>`;
+const card=(x,y,s=1,id='')=>`<g ${id?`id="${id}"`:''} transform="translate(${x} ${y}) scale(${s})"><rect x="-78" y="-48" width="156" height="96" rx="12" fill="#2f8c86" stroke="#17264a" stroke-width="3"/><path d="M-78 18Q-10-26 78 6V36Q78 48 66 48H-66Q-78 48-78 36Z" fill="#7cc7b4"/><text x="-62" y="-14" font-size="23" font-weight="700" fill="#fff">ICカード</text><path d="M40-30q12 12 0 24M50-36q18 18 0 36" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></g>`;
+const pbtn=(x,y,w,h,t,f='#fff',c=C.ink)=>rect(x,y,w,h,f,12,`stroke="${C.ink}" stroke-width="3"`)+tx(t,x+w/2,y+h/2+15,34,{fill:c,max:w-14});
+// 券売機。st:{ph:'pick|pay|out', fare, paid, dest, ic, bal, H}
+const WALLET=[['b1000',1000],['c500',500],['c100a',100],['c100b',100],['c50',50],['c10a',10],['c10b',10]];
+function machine(st){const H=st.H||{},scr=[];const hh=(id,x,y,w,h,inner,l)=>H[id]?hot(id,x,y,w,h,inner,l,{...H[id],up:0}):inner;
+  let g=hall()+rect(40,-700,920,1090,'#e9edf0',0)+rect(40,-700,920,1090,'none',0,`stroke="${C.metalD}" stroke-width="5"`)+rect(70,14,560,350,'#0f2546',16)+rect(82,26,536,326,'#f7fbff',8);
+  const T=(s,y,z=32,o)=>scr.push(tx(s,350,y,z,{max:510,...o}));
+  if(st.ic){
+    if(st.ph==='card'){T('カードを置いてね',120,38);T('残高を見たり、チャージしたりできます',190,27)}
+    else if(st.ph==='bal'){T('いまの残高',76,28);T(`${st.bal}円`,160,52);[1000,2000].forEach((v,i)=>scr.push(hh('m'+v,112+i*246,208,226,84,pbtn(112+i*246,208,226,84,v+'円'),v+'円チャージする')));T('チャージする金額',330,28)}
+    else if(st.ph==='pay'){T(`${st.amt}円チャージ`,120,40);T('お金を入れてね',200,34);T(`入れたお金 ${st.paid}円`,280,32)}
+    else{T('チャージできました',110,38);T(`残高 ${st.bal}円`,200,54);T('カードを取ってね',290,32)}
+  }else{
+    if(st.ph==='pick'){scr.push(rect(110,34,226,50,C.ink,10)+tx('おとな',223,70,30,{fill:'#fff'})+rect(364,34,226,50,'#fff',10,`stroke="${C.gray}" stroke-width="3"`)+tx('こども',477,70,30,{fill:C.gray}));
+      [170,210,240].forEach((v,i)=>scr.push(hh('f'+v,104+i*166,156,152,104,pbtn(104+i*166,156,152,104,v+'円'),v+'円のきっぷ')));T('きっぷの金額をおしてね',328,30)}
+    else if(st.ph==='pay'){T(`${st.fare}円のきっぷ`,110,42);T(`入れたお金 ${st.paid}円`,206,44);T(st.paid<st.fare?`あと ${st.fare-st.paid}円`:'',290,36)}
+    else{T('ありがとうございます',100,34);T('きっぷとおつりを',190,38);T('取ってね',256,38)}
+  }
+  g+=scr.join('');
+  // お金・カードの入れるところ
+  g+=rect(660,20,270,150,'#d3dae0',14)+tx('お札',795,66,28)+rect(700,84,190,18,C.dark,6)+tx('お金を入れるところ',795,146,24,{max:240})+rect(660,186,270,80,'#d3dae0',14)+tx('硬貨',735,238,28)+rect(840,200,14,52,C.dark,6);
+  g+=st.ic?hh('slot',660,280,270,104,rect(660,280,270,104,'#2b4c86',14)+tx('カードを置くところ',795,322,25,{fill:'#fff',max:250})+rect(716,336,158,40,'#8db6e8',10),'カードを置くところ'):rect(660,280,270,104,'#d3dae0',14)+tx('きっぷ・おつり',795,322,25,{max:250})+rect(690,334,210,42,C.dark,10);
+  // 手もと
+  g+=rect(-1600,390,4200,1200,'#8fa3b8')+rect(-1600,390,4200,10,'#6f859c');
+  if(st.ph==='pay'){let x=130;g+=WALLET.filter(([id])=>!(st.used||[]).includes(id)).map(([id,v])=>{const w=v===1000?140:88,cx=x+w/2;x+=w+18;return hh(id,cx-w/2,412,w,92,v===1000?bill(cx,458,1.080):coin(v,cx,458,38),v+'円')}).join('')}
+  if(st.ic&&st.ph==='card')g+=hh('card',398,404,204,112,card(500,460,1.080),'ICカード');
+  if(st.ic&&st.ph!=='card')g+=st.ph==='out'?hh('card',700,276,190,112,card(795,336,.9),'ICカード'):card(795,352,.72);
+  if(!st.ic&&st.ph==='out')g+=hh('take',684,322,222,76,ticket(st.dest,750,356,.74)+(st.paid>st.fare?coin(st.paid-st.fare>=100?100:10,846,356,21):''),'きっぷとおつり');
+  return svg(g,st.ic?'ICカードにお金を入れる機械':'きっぷの券売機')}
+// 改札（正面）
+function gates({exit,H={},who=true,flap}={}){let g=hall()+sign(250,14,500,84,exit?C.yel:C.ink)+tx(exit?'出口 改札口':'改札口',500,80,38,{fill:exit?C.ink:'#fff'});
+  g+=rect(796,120,900,300,'#dfe7ec')+rect(812,150,176,150,C.glass,6)+rect(796,300,900,120,'#5b7089')+`<svg x="812" y="150" width="176" height="150" viewBox="812 150 176 150">${move(912,352,1.06,folk('staff'))}</svg>`+rect(858,304,136,62,C.ink,8)+tx('駅員さん',926,350,27,{fill:'#fff',max:122});
+  const cab=(x,ln)=>rect(x,250,56,190,C.metal,10)+rect(x,250,56,26,C.metalD,10)+rect(x+6,430,44,10,C.dark);
+  const L=[{id:'g0',x:86,no:1},{id:'g1',x:322},{id:'g2',x:558,ic:1}];
+  L.forEach(l=>{const x=l.x;const mk=l.no?`<circle cx="${x+28}" cy="330" r="22" fill="${C.red}"/>${rect(x+14,325,28,10,'#fff')}`:rect(x+6,308,44,44,C.blue,8)+`<path d="M${x+28} 344V318m-11 11l11-12 11 12" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const body=`<path d="M${x+56} 440H${x+180}L${x+196} 520H${x+40}Z" fill="${l.no?'#d9b3aa':l.ic?'#9cc3e6':'#e2dfd4'}"/>`+rect(x+58,336,l.no?120:16,40,'#e8a13a',6)+(l.no?'':rect(x+162,336,16,40,'#e8a13a',6))+cab(x)+mk+
+      (l.no?tx('入れません',x+118,428,25,{max:116,fill:C.red}):tx(l.ic?'IC専用':'きっぷ・IC',x+118,428,25,{max:116}))+(l.no?'':`<ellipse cx="${x+28}" cy="262" rx="19" ry="8" fill="#5cc3ff"/>`);
+    g+=H[l.id]?hot(l.id,x-6,238,196,270,body,l.no?'通れない改札機':l.ic?'IC専用の改札機':'きっぷもICカードも使える改札機',H[l.id]):body});
+  return svg(g+cab(794)+ext(520,0,'none'),exit?'出口の改札':'入口の改札')}
+// 改札機を近くで見たところ。ph: ready / done / take
+function gateTop({pay,ph='ready',exit,dest,bal,msg,low,H={}}){const hh=(id,x,y,w,h,inner,l)=>H[id]?hot(id,x,y,w,h,inner,l,H[id]):inner,tk=pay==='ticket';
+  const say=msg||(ph==='ready'?(tk?'きっぷを入れてね':'ICカードをタッチしてね'):tk?(exit?'ありがとうございました':'きっぷを取ってね'):low?'残高がたりません':`残高 ${bal}円`);
+  let g=ext(-1500,3500,C.floor)+Array.from({length:14},(_,i)=>rect(-1600+i*300,-1500,4,3500,C.floorD)).join('')+rect(-1600,110,4200,14,C.floorD)+
+    rect(50,150,900,236,C.metal,40)+rect(50,150,900,236,'none',40,`stroke="${C.metalD}" stroke-width="6"`)+rect(390,184,350,166,'#0f2546',16)+tx(say,565,284,38,{fill:low?'#ffd0c4':'#fff',max:322});
+  g+=`<g fill="${low?C.red:C.green}">${low?`<path d="M900 20h60v24h-60z"/>`:`<path d="M180 62H760V44L820 76 760 108V90H180Z"/>`}</g>`+(low?rect(930,60,24,90,'#e8a13a',8)+tx('ドアが閉まった',760,96,34,{fill:C.red}):tx('進む向き',330,38,28));
+  const slot=rect(82,206,126,126,'#c6d0d8',12)+rect(98,262,94,16,C.dark,6)+tx('きっぷ',145,250,26)+`<path d="M145 300l12 14h-24Z" fill="${C.line}"/>`;
+  const read=`<circle cx="296" cy="268" r="72" fill="${tk?'#8ba3b5':'#1b6fd0'}"/><circle cx="296" cy="268" r="58" fill="none" stroke="#fff" stroke-width="5"/>`+tx('IC',296,264,34,{fill:'#fff'})+tx('タッチ',296,302,27,{fill:'#fff'});
+  g+=hh('slot',76,196,140,146,slot,'きっぷを入れるところ')+hh('ic',220,192,152,152,read,'ICカードをタッチするところ')+(exit&&tk?rect(790,206,126,126,'#c6d0d8',12):rect(790,206,126,126,'#c6d0d8',12)+rect(806,262,94,16,C.dark,6)+tx('出るところ',853,248,22,{max:118}));
+  if(tk){if(ph==='ready')g+=ticket(dest,250,462,1.05);else if(ph==='done'&&!exit)g+=hh('out',780,198,146,146,`<g class="popin">${ticket(dest,853,272,.98)}</g>`,'出てきたきっぷ');else if(ph==='take')g+=ticket(dest,680,462,1.05)}
+  else g+=ph==='ready'?card(296,466,1.050):`<g class="touch">${card(296,300,1.050)}</g>`;
+  return svg(g,exit?'出口の改札機':'入口の改札機')}
+// のりばの案内
+function signs({H={},dest}={}){let g=hall();
+  [[0,30,'1','ことり台','くるみ坂・ことり台'],[1,520,'2','しずく浜','星見橋・あんず町・風見の丘・しずく浜']].forEach(([i,x,n,t,l])=>{
+    let a=`<path d="M${x+30} 520L${x+90} 300H${x+360}L${x+420} 520Z" fill="#9aa3ad"/>`+Array.from({length:7},(_,k)=>{const y=310+k*k*4.200+k*4;const w=135+(y-300)*.27;return rect(x+225-w,y,w*2,8+k*2,k%2?'#c8ced4':'#dfe4e8')}).join('')+rect(x+80,232,290,70,'#59667a')+`<path d="M${x+225} 292V252m-20 18l20-20 20 20" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+
+      rect(x,30,450,190,C.ink,12)+num(n,x+66,96,44)+tx('番線',x+66,178,28,{fill:'#fff'})+tx(t+'方面',x+126,112,48,{fill:'#fff',anchor:'start',max:310})+rect(x+126,134,306,4,C.line)+tx(l,x+126,186,30,{fill:'#fff',anchor:'start',max:310});
+    a=`<path d="M${x+40} 34V-900M${x+410} 34V-900" stroke="${C.metalD}" stroke-width="7"/>`+a;
+    g+=H['p'+n]?hot('p'+n,x-6,28,462,486,a,`${n}番線、${t}方面`,{...H['p'+n],hy:236}):a});
+  return svg(g,'のりばの案内')}
+// 発車標
+const TR=(dir,first)=>[{k:'rapid',t:'10時5分'},{k:'local',t:'10時8分'}].map(r=>({...r,to:dir>0?6:0}));
+function board({rows,H={},late}){let g=hall()+`<path d="M120 20V-900M880 20V-900" stroke="${C.metalD}" stroke-width="8"/>`+rect(24,16,952,late?410:350,'#10141d',16)+rect(24,16,952,350,'none',16,'stroke="#59667a" stroke-width="6"');
+  ['種類','時刻','行き先'].forEach((t,i)=>g+=tx(t,[170,440,760][i],70,28,{fill:'#e9edf2'}));
+  rows.forEach((r,i)=>{const y=92+i*132;const a=rect(44,y,912,120,'#1c2331',10)+rect(60,y+22,226,78,r.k==='rapid'?C.line:'#fff',8)+tx(KIND[r.k],173,y+78,42,{fill:r.k==='rapid'?'#fff':C.ink,max:206})+tx(r.t,440,y+80,46,{fill:C.led,max:270})+tx(ST[r.to],770,y+80,50,{fill:C.led,max:340});
+    g+=H['t'+i]?hot('t'+i,44,y,912,120,a,`${KIND[r.k]}、${r.t}、${ST[r.to]}行き`,{...H['t'+i],hx:590,hy:y+90}):a});
+  if(late)g+=tx(late,500,404,34,{fill:'#ffd87a',max:900});
+  else g+=rect(24,380,952,126,'#fff',14)+`<g transform="translate(70 384) scale(.86 .86)">${ST.map((s,i)=>{const X=92+i*136;return tx(s,X,46,26,{max:124,fill:H.dest===i?C.yelD:C.ink})+`<circle cx="${X}" cy="78" r="11" fill="#fff" stroke="${C.ink}" stroke-width="5"/>`+(stopsAt('rapid',i)?`<circle cx="${X}" cy="118" r="11" fill="#fff" stroke="${C.line}" stroke-width="5"/>`:'')+(H.dest===i?rect(X-62,10,124,126,'none',10,`stroke="${C.yelD}" stroke-width="4" stroke-dasharray="8 6"`):'')}).join('')}</g>`+tx(KIND.local,34,458,19,{anchor:'start'})+tx(KIND.rapid,34,493,19,{anchor:'start',fill:'#b23c16'});
+  return svg(g,'電車の案内')}
+// ホームと電車
+const DX=[-440,60,560,1060];
+function trainArt(k,to){const f=k==='rapid'?C.line:C.ink;let g=rect(-900,30,2900,315,'#e6ebef')+rect(-900,30,2900,14,C.metalD)+rect(-900,262,2900,34,C.line)+rect(-900,300,2900,8,C.ink);
+  for(let x=-900;x<1900;x+=500)g+=rect(x+215,96,240,124,'#33506b',12)+rect(x+225,106,106,104,C.glass,6)+rect(x+339,106,106,104,C.glass,6);
+  g+=rect(292,44,416,50,'#10141d',6)+tx(KIND[k],312,86,27,{fill:k==='rapid'?'#ff9d7a':'#fff',anchor:'start'})+tx(ST[to]+'行き',690,86,27,{fill:C.led,anchor:'end',max:230});
+  // ドア（中央）
+  g+=rect(420,100,160,245,'#fdf3d8')+rect(420,100,160,245,'none',0,'stroke="#8f9ba8" stroke-width="6"')+rect(436,240,30,90,'#d9cba0')+rect(534,240,30,90,'#d9cba0');
+  g+=`<g id="insd"></g><g id="dl">${rect(420,100,80,245,'#cfd8df')}${rect(434,122,52,104,C.glass,8)}</g><g id="dr">${rect(500,100,80,245,'#cfd8df')}${rect(514,122,52,104,C.glass,8)}</g>`+rect(412,92,176,10,'#8f9ba8');
+  for(const x of[-80,920])g+=rect(x,100,160,245,'#cfd8df')+rect(x+78,100,4,245,'#8f9ba8')+rect(x+14,122,52,104,C.glass,8)+rect(x+94,122,52,104,C.glass,8);
+  return g}
+function platform({k='local',to=6,H={},people='',me='',train=false,open=0,labels=true,after=''}={}){
+  let g=ext(-1500,1846,C.sky)+`<g fill="#a9c9d6">${[[-300,150],[-120,210],[40,120],[210,180],[390,140],[600,220],[790,150],[960,190],[1160,160]].map(([x,h])=>rect(x,300-h,130,h,'#b3d0dc',4)).join('')}</g><path d="M-1600 300Q-900 250-300 290T500 280T1300 292T2600 270V346H-1600Z" fill="#8db889"/>`+ext(300,46,'#7d7567')+ext(312,5,'#4e4a44')+ext(330,5,'#4e4a44');
+  g+=ext(-1500,1508,'#59667a')+`<g id="tr" ${train?'':'style="display:none"'}>${trainArt(k,to)}</g>`;
+  g+=ext(345,1700,'#d5d2c8')+ext(345,9,'#fff')+ext(368,32,C.yel)+Array.from({length:62},(_,i)=>`<circle cx="${-880+i*46}" cy="377" r="4" fill="#d99e10"/><circle cx="${-880+i*46}" cy="391" r="4" fill="#d99e10"/>`).join('');
+  // 床の目印：真ん中は降りる人、両わきに並ぶ
+  if(labels)g+=`<path d="M446 408H554L578 512H422Z" fill="#f0eee6" stroke="#9a968a" stroke-width="3" stroke-dasharray="10 8"/>`+tx('降りる人',500,452,24,{max:100})+`<path d="M500 464v26m-12-11l12 13 12-13" stroke="${C.ink}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+[330,670].map(x=>`<g transform="translate(${x} 440)" fill="${C.blue}"><rect x="-44" y="-18" width="88" height="66" rx="10" fill="#fff" stroke="${C.blue}" stroke-width="4"/><path d="M-20-6q9-5 11 4t-3 18h-10q-3-13 2-22ZM20-6q-9-5-11 4t3 18h10q3-13-2-22Z"/>${tx('並ぶ',0,42,20,{fill:C.blue})}</g>`).join('');
+  g+=people;
+  const spots=[['wa',200,372,'ア','黄色いブロックの上'],['wb',500,446,'イ','ドアの真ん中の前'],['wc',760,446,'ウ','ドアの横の、並ぶ印のところ']];
+  if(H.wa||H.wb||H.wc)spots.forEach(([id,x,y,t,l])=>{if(!H[id])return;const px=id==='wc'?670:x;g+=hot(id,px-62,y-(id==='wa'?170:180),124,id==='wa'?200:212,`<g opacity="${H[id].ok?1:.8}">${move(px,y,.82,folk('me',{v:'b',bag:'b'}))}</g><circle cx="${px+40}" cy="${y-148}" r="26" fill="${C.ink}"/><text x="${px+40}" y="${y-137}" font-size="30" font-weight="700" fill="#fff" text-anchor="middle">${t}</text>`,l,H[id])});
+  return svg(g+me+after,'駅のホーム')}
+// 車内
+const scenery=()=>{let g='';for(let k=0;k<3;k++)g+=`<g transform="translate(${k*1000} 0)">${[[20,90],[160,130],[330,80],[520,120],[700,95],[860,140]].map(([x,h],i)=>rect(x,250-h,86,h,['#f0c9a0','#e6d7b8','#c8d3dc'][i%3],3)+`<path d="M${x-8} ${250-h}l51-34 51 34Z" fill="${['#b86a4b','#6b7f96','#8f6f58'][i%3]}"/>`).join('')}${[110,280,450,640,820,960].map(x=>`<circle cx="${x}" cy="212" r="30" fill="#7fae78"/>${rect(x-4,226,8,30,'#7a5c40')}`).join('')}</g>`;return g};
+function inside({next=3,stop=false,kind='local',to=6,open=0,me={},elder=false,ph=false,crowd=false,sit=false,H={},sleep=false,priority=true,noMe=false,oldSit=false}={}){
+  let g=ext(-1500,3500,'#eceff0')+ext(432,1600,'#b9bfc7')+ext(432,7,'#98a1ab')+`<defs><clipPath id="wc">${rect(60,104,300,130,'#000',10)}${rect(640,104,300,130,'#000',10)}${rect(-560,104,540,130,'#000',10)}${rect(1020,104,540,130,'#000',10)}${rect(430,130,60,150,'#000',8)}${rect(510,130,60,150,'#000',8)}</clipPath></defs>`;
+  g+=`<g id="dl2">${rect(410,96,90,336,'#d3dbe1')}</g><g id="dr2">${rect(500,96,90,336,'#d3dbe1')}</g>`;
+  g+=`<g clip-path="url(#wc)">${rect(-600,90,2300,200,C.sky)}${ext(236,60,'#a9c98f')}<g id="scn">${stop?`${rect(-600,90,2600,200,'#dcd8cc')}${rect(110,140,210,64,'#fff',4,`stroke="${C.ink}" stroke-width="4"`)}${tx(ST[next],215,186,34,{max:190})}${rect(690,140,210,64,'#fff',4,`stroke="${C.ink}" stroke-width="4"`)}${tx(ST[next],795,186,34,{max:190})}`:scenery()}</g></g>`;
+  g+=[[60,300],[640,300],[-560,540],[1020,540]].map(([x,w])=>rect(x,104,w,130,'none',10,'stroke="#a5b0ba" stroke-width="7"')).join('');
+  if(open)g+=rect(410,96,180,336,'#f1ead6')+rect(410,240,180,70,'#dcd8cc')+ext(0,0,'none')+rect(430,150,140,54,'#fff',4,`stroke="${C.ink}" stroke-width="4"`)+tx(ST[next],500,189,29,{max:130})+rect(410,396,180,36,C.yel);
+  else g+=[430,510].map(x=>rect(x,130,60,150,'none',8,'stroke="#a5b0ba" stroke-width="5"')).join('')+rect(498,96,4,336,'#97a3ae');
+  g+=rect(400,88,10,344,'#a5b0ba')+rect(590,88,10,344,'#a5b0ba');
+  // 案内の画面
+  g+=rect(300,-6,400,92,'#10141d',10)+tx(stop?'ただいま':'つぎは',384,58,30,{fill:'#fff'})+tx(ST[next],560,64,40,{fill:C.led,max:250});
+  // 座席
+  const seat=(x,w,c)=>rect(x,262,w,76,c,14)+rect(x-4,330,w+8,44,c,12,'style="filter:brightness(.88)"')+rect(x+6,374,w-12,58,'#8f99a4');
+  g+=seat(30,350,'#3e7a72')+seat(620,350,priority?'#d9822b':'#3e7a72')+seat(-600,600,'#3e7a72')+seat(1000,600,'#3e7a72')+(priority?rect(700,238,190,30,'#fff',5,'stroke="#d9822b" stroke-width="3"')+tx('優先席',795,262,22):'');
+  const s=(w,x,o)=>move(x,344,1.02,sitter(w,o));
+  g+=s('b',-90)+s('a',90)+(oldSit?s('old',225,{mood:'smile'}):sit?s('me',225,{mood:sleep?'sleep':'normal',arm:ph?'phone':'fwd'}):s('d',225,{mood:'sleep'}))+s('c',880)+s('b',1080)+s('a',1230);
+  g+=ext(-28,9,'#8f99a4')+[-300,-150,130,270,730,870,1150,1300].map(x=>`<path d="M${x}-20V52" stroke="#e9e4d4" stroke-width="7"/><circle cx="${x}" cy="72" r="19" fill="none" stroke="#fff" stroke-width="9"/><circle cx="${x}" cy="72" r="19" fill="none" stroke="#a5b0ba" stroke-width="2"/>`).join('');
+  if(elder)g+=put('old',350,500,1.120,{mood:'normal'});
+  if(crowd)g+=put('d',690,498,1.1,{v:'b'})+put('c',345,502,1.1,{v:'b'});
+  if(!sit&&!noMe)g+=put('me',me.x||500,me.y||506,1.150,{v:me.v||'b',bag:me.bag??'b',arm:me.arm||'',mood:me.mood||'normal'},'me');
+  if(me.floor)g+=move((me.x||500)+96,508,1.1,rect(-34,-52,68,52,'#e2a02b',14)+rect(-20,-34,40,20,'#c4861c',6));
+  if(ph)g+=`<g class="ring" transform="translate(${sit?292:572} ${sit?150:300})"><path d="M-26-20l-16-12M-30 2h-20M26-20l16-12M30 2h20" stroke="${C.line}" stroke-width="7" stroke-linecap="round"/>${rect(-17,-30,34,60,'#20242e',7)}${rect(-12,-22,24,42,'#8fd0ee',3)}</g>`;
+  return svg(g,'電車の中')}
+// 着いたホーム
+function arrive({at=3,H={},dir=1}={}){let g=hall()+sign(290,4,420,80,'#fff')+rect(290,4,420,80,'none',10,`stroke="${C.ink}" stroke-width="5"`)+rect(290,68,420,16,C.line)+tx(ST[at],500,58,36);
+  const opp=dir>0?1:2,L=[['ex',24,C.yel,C.ink,'出口・改札口','↑','出口と改札口の案内'],['pl',352,C.ink,'#fff',`${opp}番線のりば`,'←','反対の番線の案内'],['wc',680,C.blue,'#fff','お手洗い','→','お手洗いの案内']];
+  L.forEach(([id,x,f,c,t,a,l],i)=>{const ar={'↑':'M0 24V-22m-20 20l20-22 20 22','←':'M24 0H-22m20-20l-22 20 22 20','→':'M-24 0H22m-20-20l22 20-22 20'}[a];
+    const b=rect(x,122,296,150,f,12)+`<path d="${ar}" transform="translate(${x+148} 170)" stroke="${c}" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+tx(t,x+148,250,36,{fill:c,max:270})+rect(x+40,272,8,130,C.metalD)+rect(x+248,272,8,130,C.metalD);g+=H[id]?hot(id,x-4,116,304,300,b,l,H[id]):b});
+  return svg(g+put('me',500,508,1.02,{v:'b',bag:'b'})+put('a',250,512,.98,{v:'b'})+put('b',820,512,1,{v:'b'}),'電車を降りたホーム')}
+// 目的地
+const DEST=[{i:1,p:'植物園',f:'#7fae78'},{i:0,p:'博物館',f:'#c9a06a'},{i:3,p:'図書館',f:'#b9785a'},{i:4,p:'映画館',f:'#8c6bb0'},{i:5,p:'体育館',f:'#5f8fc0'},{i:6,p:'水族館',f:'#3f9aa8'}];
+function outside(d,extra=''){let g=ext(-1500,1900,C.sky)+`<circle cx="870" cy="70" r="44" fill="#fff" opacity=".9"/><circle cx="920" cy="84" r="34" fill="#fff" opacity=".9"/><circle cx="828" cy="88" r="30" fill="#fff" opacity=".9"/>`+ext(330,80,'#8db889')+ext(396,1600,'#d5d2c8')+ext(396,8,'#b6b2a5');
+  g+=rect(40,120,380,276,'#f3f1ea')+`<path d="M16 124L230 44 444 124Z" fill="${C.line}"/>`+rect(70,134,320,76,C.ink,8)+tx(ST[d.i]+'駅',230,194,38,{fill:'#fff',max:300})+rect(140,232,180,164,'#33506b')+rect(150,242,76,154,C.glass)+rect(234,242,76,154,C.glass);
+  g+=rect(560,100,390,296,d.f)+rect(540,84,430,26,'#fff')+rect(610,122,290,84,'#fff',8)+tx(d.p,755,188,44)+[590,680,830].map(x=>rect(x+(x>800?10:0),226,70,80,C.glass,4)).join('')+rect(760,250,64,146,'#33506b',4);
+  return svg(g+put('me',490,500,1.1,{arm:'up',bag:'b'})+extra,'駅の外と'+d.p)}
+// 駅員さんの窓口
+function office({mood='smile',me=true,line=''}={}){let g=hall()+rect(90,-900,820,1300,'#dfe7ec')+rect(140,96,720,250,C.glass,10)+rect(300,6,400,78,C.ink,10)+tx('駅員さん',500,66,38,{fill:'#fff'})+move(570,440,1.75,folk('staff',{mood}))+rect(90,330,820,90,'#5b7089')+rect(76,322,848,20,'#8fa3b8',8);
+  if(line)g+=`<path d="M610 150h290q18 0 18 18v80q0 18-18 18H680l-40 20 6-20h-36z" fill="#fff" stroke="${C.ink}" stroke-width="4" opacity="0"/>`;
+  return svg(g+(me?put('me',300,516,1.18,{v:'b',bag:'b'}):''),'駅員さんのいる窓口')}
+
+// ── 効果音と読み上げ ──
+const store={get(k,d){try{const v=localStorage.getItem('nori5_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('nori5_'+k,JSON.stringify(v))}catch(e){}}};
+let soundOn=store.get('sound',true);
+let ac=null;
+function audio(){try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;ac=new A()}if(ac.state!=='running')ac.resume()}catch(e){}return ac}
+const SFX={
+  tone(f,t,d,v=.07,type='sine'){if(!soundOn||!ac)return;try{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.015);g.gain.exponentialRampToValueAtTime(.0008,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.02)}catch(e){}},
+  tap(){this.tone(620,0,.09,.04)},good(){this.tone(523,0,.28);this.tone(659,.1,.28);this.tone(784,.2,.45)},think(){this.tone(392,0,.35,.05);this.tone(440,.16,.4,.05)},
+  coin(){this.tone(1320,0,.12,.05);this.tone(1760,.07,.2,.05)},gate(){this.tone(1568,0,.16,.07)},door(){this.tone(740,0,.3,.05);this.tone(587,.28,.5,.05)},fan(){[523,659,784,1047].forEach((f,i)=>this.tone(f,i*.12,.4,.06))},
+  noise(sec,f0,vol,env){if(!soundOn||!ac)return;try{const n=ac.sampleRate*sec|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*env(i/n);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=f0;g.gain.value=vol;s.connect(f).connect(g).connect(ac.destination);s.start()}catch(e){}},
+  train(){this.noise(3.4,420,.16,p=>Math.sin(Math.min(1,p*1.1)*Math.PI))},run(){this.noise(4.2,260,.13,p=>Math.sin(p*Math.PI)*(.7+.3*Math.sin(p*60)))}
+};
+// 読み上げ：ぴよよみあげ（sorafjah.github.io/tts/）の声。用意ができるまで・使えないときは端末の声
+const Voice={w:null,state:'none',id:0,wait:new Map(),node:null,ja:null,run:0,playing:false,
+  init(){const pick=()=>{try{const v=speechSynthesis.getVoices();this.ja=v.find(x=>x.lang==='ja-JP'&&x.localService)||v.find(x=>/^ja/.test(x.lang))||null}catch(e){}};pick();try{speechSynthesis.addEventListener('voiceschanged',pick)}catch(e){}},
+  load(){if(this.state!=='none')return;this.state='loading';
+    try{const base=new URL('/tts/',location.href);if(!/^http/.test(base.protocol))throw 0;
+      const w=this.w=new Worker(new URL('assets/tts.worker.js',base),{type:'module'});
+      w.onmessage=({data:m})=>{if(m.type==='ready')this.state='ready';else if(m.type==='init-error'){this.state='error';this.fail()}else if(m.type==='audio'){this.wait.get(m.id)?.(m);this.wait.delete(m.id)}else if(m.type==='speak-error'){this.wait.get(m.id)?.(null);this.wait.delete(m.id)}};
+      w.onerror=()=>{this.state='error';this.fail()};
+      w.postMessage({type:'init',model:{url:new URL('models/chibi-tts-oneesan-int4.gguf',base).href,sha256:'b7e62f7cca89b875d5cdd4d6bb6bb857cc5bbb11abed5bf267f8f3b594f136f2'}});
+    }catch(e){this.state='error'}},
+  fail(){for(const f of this.wait.values())f(null);this.wait.clear()},
+  make(text){return new Promise(r=>{const id=++this.id;this.wait.set(id,r);try{this.w.postMessage({type:'speak',id,text,voice:'oneesan',speed:.95})}catch(e){this.wait.delete(id);r(null)}})},
+  dev(text){return new Promise(r=>{let done=0;const end=()=>{if(!done){done=1;clearTimeout(to);r()}};const to=setTimeout(end,2500+text.length*330);try{const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=.9;if(this.ja)u.voice=this.ja;u.onend=end;u.onerror=end;this._u=u;speechSynthesis.speak(u)}catch(e){end()}})},
+  play(m){return new Promise(r=>{try{const b=ac.createBuffer(1,m.audio.length,m.sampleRate);b.copyToChannel(m.audio,0);const n=ac.createBufferSource();n.buffer=b;n.connect(ac.destination);n.onended=()=>r();this.node=n;n.start()}catch(e){r()}})},
+  stop(){this.run++;this.playing=false;try{speechSynthesis.cancel()}catch(e){}if(this.node){try{this.node.onended=null;this.node.stop()}catch(e){}this.node=null}document.querySelectorAll('.reading').forEach(e=>e.classList.remove('reading'));if(typeof readBtn==='function')readBtn()},
+  // items:[{el,text}]。タップの中で呼ぶこと（iPadの音の解錠のため、最初に無音を出す）
+  async read(items){this.stop();audio();try{const u=new SpeechSynthesisUtterance('');speechSynthesis.speak(u)}catch(e){}this.load();const me=++this.run;this.playing=true;readBtn();
+    let next=null;const mk=i=>this.state==='ready'&&items[i]?this.make(items[i].text):null;
+    for(let i=0;i<items.length;i++){if(me!==this.run)return;const{el,text}=items[i];document.querySelectorAll('.reading').forEach(e=>e.classList.remove('reading'));el.classList.add('reading');el.scrollIntoView({block:'nearest',behavior:'smooth'});
+      const cur=next||mk(i);next=null;let m=cur?await cur:null;if(me!==this.run)return;if(m){next=mk(i+1);await this.play(m)}else await this.dev(text)}
+    if(me===this.run)this.stop()}
+};
+Voice.init();
+
+// ── 文と問題 ──
+const STEPS=['行き先','お金','改札','のりば','待つ','乗る','車内','降りる','出口'];
+// 見るだけ
+const W=[
+ {k:'flow',name:'電車に乗る流れ',lead:'駅に行ってから、出るまで',term:['公共交通機関','電車やバスのように、だれでも運賃を払って使える乗り物のことだよ。'],pages:[
+  {s:()=>flowArt(),t:'駅に行ってから、改札を出るまでには、9つのことをするよ。順番に進めば、だいじょうぶ。'},
+  {s:()=>outside(DEST[2]),t:'目的の駅の改札を出たら、ゴールだよ。'},
+  {s:()=>office(),t:'乗り方は、地域や会社で少しちがうよ。わからないときは、駅員さんに聞いてね。'}]},
+ {k:'map',name:'路線図を見る',lead:'行き先と、向きをさがす',pages:[
+  {s:()=>sMap({}),t:'路線図は、駅の順番がわかる図だよ。まず、いまの駅をさがすよ。'},
+  {s:()=>sMap({dest:3}),t:'次に、行きたい駅をさがすよ。行き先は、紙に書いておくと安心だね。'},
+  {s:()=>sMap({dest:5}),t:'いまの駅から見て、どちらの向きかな？ 「しずく浜方面」は、しずく浜へ向かう電車のことだよ。'}]},
+ {k:'ticket',name:'きっぷを買う',lead:'運賃を調べて、券売機へ',pages:[
+  {s:()=>sMap({dest:5,mode:'fare',title:'運賃表（こだま池駅から）'}),t:'運賃表で、行きたい駅の数字を見るよ。電車に乗るためのお金を、運賃と言うよ。'},
+  {s:()=>machine({ph:'pick'}),t:'券売機で、同じ金額をおすよ。中学生は、「おとな」の運賃だよ。'},
+  {s:()=>machine({ph:'pay',fare:210,paid:100,used:['c100a']}),t:'お金を入れるよ。お金を先に入れる機械もあるよ。'},
+  {s:()=>machine({ph:'out',fare:210,paid:500,dest:5}),t:'きっぷと、おつりを取るよ。きっぷは、駅を出るまでなくさないでね。'}]},
+ {k:'ic',name:'ICカードを使う',lead:'残高を見て、タッチする',term:['前払い','先にお金を払っておいて、あとで使う方法だよ。チャージして使うICカードは、前払いだね。'],pages:[
+  {s:()=>machine({ic:1,ph:'bal',bal:120}),t:'カードに入っているお金を、残高と言うよ。券売機などで、たしかめられるよ。'},
+  {s:()=>machine({ic:1,ph:'pay',amt:1000,paid:0}),t:'残高が少ないときは、お金を足すよ。これを、チャージと言うよ。'},
+  {s:()=>gateTop({pay:'ic',ph:'done',bal:1120}),t:'改札では、光るところに、しっかりタッチするよ。入るときと、出るときの2回だよ。'},
+  {s:()=>gateTop({pay:'ic',ph:'done',low:1}),t:'残高がたりないと、ドアが閉まるよ。あわてずに、駅員さんに聞くか、チャージをしてね。'}]},
+ {k:'gate',name:'改札を通る',lead:'きっぷとICカードの通り方',pages:[
+  {s:()=>gates(),t:'青い矢印の改札機に入るよ。赤い印のところは、通れないよ。「IC専用」は、きっぷでは通れないよ。'},
+  {s:()=>gateTop({pay:'ticket',dest:3}),t:'きっぷは、改札機に入れるよ。QRコードを、機械にかざすきっぷもあるよ。'},
+  {s:()=>gateTop({pay:'ticket',dest:3,ph:'done'}),t:'先のほうから、きっぷが出てくるよ。わすれずに取ってね。'},
+  {s:()=>gateTop({pay:'ticket',dest:3,exit:1,ph:'done'}),t:'降りた駅では、きっぷは出てこないよ。そのまま通って、だいじょうぶ。'}]},
+ {k:'board',name:'のりばと電車を選ぶ',lead:'番線と、電車の種類を見る',pages:[
+  {s:()=>signs(),t:'のりばは、「1番線」「2番線」のように、番号で分かれているよ。行き先の駅が書いてあるほうへ進むよ。'},
+  {s:()=>board({rows:TR(1),H:{dest:3}}),t:'次に、電車の案内を見るよ。電車の種類、時刻、行き先が書いてあるよ。'},
+  {s:()=>svg(hall()+lineMap({mode:'stops',dest:3}),'止まる駅の図'),t:'快速は、止まらない駅があるよ。各駅停車は、全部の駅に止まるよ。行きたい駅に、止まる電車を選んでね。'}]},
+ {k:'wait',name:'待つ・乗る',lead:'待つ場所と、乗る順番',term:['バリアフリー','だれもが使いやすいように、じゃまになるものをなくすことだよ。点字ブロックは、目の不自由な人に、道や危ない場所を伝えているよ。'],pages:[
+  {s:()=>platform({me:put('me',670,452,.94,{v:'b',bag:'b'}),people:put('a',330,452,.94,{v:'b'})}),t:'黄色い点字ブロックより、内側で待つよ。並ぶ印があるときは、印に合わせてね。'},
+  {s:()=>platform({train:1,k:'local',open:1,me:put('me',670,452,.94,{v:'b',bag:'b'}),people:put('b',520,440,.94)+put('c',440,486,1)+put('a',330,452,.94,{v:'b'})}),t:'電車が来たら、ドアの横で待つよ。降りる人が先だよ。'},
+  {s:()=>platform({train:1,k:'local',open:1,me:put('me',520,400,.88,{v:'b',bag:'b'}),people:put('a',330,452,.94,{v:'b'})}),t:'みんなが降りたら、足元に気をつけて乗るよ。ドアが閉まりそうなときは、次の電車を待ってね。'}]},
+ {k:'manner',name:'車内のマナー',lead:'みんなが気持ちよく乗る',term:['公徳心','みんなで使う場所や物を、大切にする気持ちのことだよ。道徳で学ぶ言葉だね。'],pages:[
+  {s:()=>inside({next:3,crowd:1,me:{v:'f',bag:'f'}}),t:'こんでいるときは、リュックを前にかかえるよ。棚に置いてもいいね。'},
+  {s:()=>inside({next:3,ph:1}),t:'電話は、音が出ないようにしておくよ。通話は、電車を降りてからするよ。'},
+  {s:()=>inside({next:3,elder:1,sit:1}),t:'席が必要そうな人がいたら、「どうぞ」と声をかけてみてね。自分の具合が悪いときは、すわっていていいよ。'},
+  {s:()=>inside({next:4,stop:1,open:1,crowd:1}),t:'ドアの前にいるときは、一度ホームに降りて、道をあけるといいよ。そのあと、また乗るよ。'}]},
+ {k:'out',name:'降りて、改札を出る',lead:'駅名を見て、出口へ',pages:[
+  {s:()=>inside({next:3}),t:'車内の画面や放送で、次の駅がわかるよ。降りる駅の前になったら、準備をするよ。'},
+  {s:()=>inside({next:3,stop:1,open:1}),t:'駅の名前をたしかめてから、降りるよ。ボタンをおして、ドアを開ける電車もあるよ。'},
+  {s:()=>arrive({at:3}),t:'「出口」や「改札口」の案内を見て、進むよ。'},
+  {s:()=>gateTop({pay:'ic',ph:'done',bal:950,exit:1}),t:'改札を出るよ。ICカードは、出るときに、運賃が引かれるよ。'}]},
+ {k:'help',name:'困ったとき',lead:'駅員さんに話してみる',term:['丁寧語','「です」「ます」をつけて、相手に丁寧に伝える言い方だよ。敬語のひとつだね。'],pages:[
+  {s:()=>office(),t:'困ったときは、駅員さんに話すよ。「すみません。」と声をかけてね。'},
+  {s:()=>helpArt(),t:'何があったかと、どうしてほしいかを話すと、伝わりやすいよ。'},
+  {s:()=>phoneArt(),t:'駅員さんがいない駅では、電話のマークの機械で話せることがあるよ。'},
+  {s:()=>platform({after:dropArt()}),t:'線路に物を落としたら、駅員さんに伝えるよ。線路には、絶対に降りないでね。'}]}
+];
+// 車内のできごと
+const EV={
+ bag:{now:'リュックをどうするか、選んでね',q:'電車がこんできたよ。リュックは、どうする？',s:(x)=>({crowd:1,me:x===0?{v:'f',bag:'f'}:x===2?{v:'b',bag:'',floor:1}:{v:'b',bag:'b'}}),o:[['前にかかえる','まわりの人に、ぶつかりにくいね。'],['せおったままにする','後ろの人に、ぶつかってしまうかも。自分では気づきにくいよ。'],['床に広げて置く','足元に物があると、ほかの人がつまずくかも。']]},
+ phone:{now:'電話が鳴ったよ。どうするか選んでね',q:'あ、電話が鳴ったよ。どうする？',s:x=>({ph:x==null,me:{v:'b',bag:'b',arm:x===1?'phone':''}}),o:[['あとで、かけ直す','降りてから話せば、まわりの人も気にならないね。音が出ない設定にしておこう。'],['その場で話す','車内の通話は、まわりの人が気になることがあるよ。'],['鳴ったままにする','音が続くと、まわりの人が気になるね。まず音を止めよう。']]},
+ seat:{now:'席をどうするか、選んでね',q:'杖を持った人が、前に立ったよ。あなたは元気だよ。どうする？',s:x=>x===0?{oldSit:1,me:{v:'f',x:372,bag:'b',mood:'smile'}}:{sit:1,elder:1},o:[['「どうぞ」と言って、席を立つ','声をかけてもらうと、うれしいね。断られても、気にしなくてだいじょうぶ。'],['ねたふりをする','立っているのが大変な人かもしれないね。声をかけてみよう。'],['だまって、じっと見る','声に出すと、気持ちが伝わるよ。「どうぞ」だけで、だいじょうぶ。']]},
+ door:{now:'ドアの前にいるよ。どうするか選んでね',q:'まだ、あなたの駅ではないよ。でも、降りたい人が後ろにいるよ。どうする？',s:x=>({stop:1,open:1,crowd:x!==0,me:x===0?{v:'f',x:500,y:434,bag:'b',mood:'smile'}:{v:'b',bag:'b'}}),o:[['一度ホームに降りて、道をあける','降りる人が通りやすくなるね。みんなが降りたら、また乗ろう。'],['そのまま、立っている','降りる人が通れないよ。少し動くだけで、助かる人がいるよ。'],['おくの人をおす','おすと、転ぶ人がいるかも。ホームに一度降りるといいよ。']]}
+};
+// 駅員さんへの言い方（はじめの1つが、いちばん伝わる）
+const CASES=[
+ {k:'over',name:'乗り過ごした',what:['星見橋で降りる予定でしたが、乗り過ごしました。','電車に乗っていました。','まちがえました。'],ask:['もどり方を教えてください。','早くしてください。','もう帰りたいです。'],re:'反対の電車で、もどれますよ。のりばは、あちらです。',know:'もどるときの運賃は、会社や、きっぷの種類でちがうよ。自分で決めないで、改札を出る前に聞いてね。'},
+ {k:'late',name:'電車が遅れた',what:['電車が遅れて、学校に間に合いません。','時間がありません。','電車が来ません。'],ask:['遅延証明書は、どこでもらえますか。','急いでください。','なんとかしてください。'],re:'改札でおわたしします。学校にも、連絡しておくと安心ですよ。',know:'遅延証明書は、電車が遅れたことを証明する紙だよ。駅ではなく、ホームページで出す会社もあるよ。'},
+ {k:'lost',name:'きっぷをなくした',what:['こだま池駅で買った、170円のきっぷをなくしました。','ないんです。','きっぷが、どこかにあります。'],ask:['どうしたらいいですか。','通してください。','さがしてください。'],re:'話してくれて、ありがとう。もう一度さがして、なければ手続きをしましょう。',know:'もう一度、運賃を払うことがあるよ。買った駅と金額を覚えておくと、伝えやすいね。'},
+ {k:'bal',name:'改札が閉まった',what:['ICカードをタッチしたら、改札が閉まりました。','こわれています。','通れません。'],ask:['カードを見てもらえますか。','開けてください。','もう一回やります。'],re:'残高がたりないようです。あちらの機械で、チャージできますよ。',know:'残高がたりないときと、タッチがうまくできていないときがあるよ。画面の文字も見てみてね。'},
+ {k:'which',name:'乗る電車がわからない',what:['星見橋に行きたいです。','電車に乗りたいです。','わかりません。'],ask:['どの電車に乗ればいいですか。','いっしょに来てください。','どうしよう。'],re:'2番線の、各駅停車に乗ってください。快速は止まりませんよ。',know:'行きたい駅の名前を言うか、書いた紙を見せると、すぐに伝わるよ。'},
+ {k:'left',name:'電車に忘れ物をした',what:['いま降りた電車に、青いかさを忘れました。','忘れ物をしました。','かさがないです。'],ask:['さがしてもらえますか。','かさをください。','電車を止めてください。'],re:'何時の電車の、どのあたりに乗っていましたか。調べてみますね。',know:'物の色や形、乗っていた電車の時刻、すわっていた場所を伝えると、さがしやすいよ。'},
+ {k:'drop',name:'線路に物を落とした',what:['ホームから、線路に帽子を落としました。','落としました。','帽子があそこにあります。'],ask:['取ってもらえますか。','自分で取ります。','電車を止めます。'],re:'教えてくれて、ありがとう。危ないので、ここで待っていてくださいね。',know:'線路には、絶対に降りないでね。人が落ちたのを見たら、ホームの非常停止ボタンをおして、駅員さんに知らせるよ。'},
+ {k:'sick',name:'気分が悪くなった',what:['気分が悪くて、立っているのがつらいです。','つらいです。','だいじょうぶです。'],ask:['休める場所はありますか。','放っておいてください。','何もいりません。'],re:'こちらで休みましょう。家の人や学校に、連絡しましょうか。',know:'がまんしなくていいよ。電車の中でつらくなったら、次の駅で降りて休んでいいよ。'}
+];
+const WHY_WHAT='これだけだと、何があったのか伝わりにくいかも。もう少しくわしい文を選んでみてね。';
+const WHY_ASK='してほしいことを、丁寧に聞くと伝わりやすいよ。ほかの文も見てみてね。';
+// 問題。o は [文, 理由]。はじめが答え
+const QZ=[
+ {a:'read',s:()=>signs(),q:'風見の丘に行くよ。どののりばに行く？',o:[['2番線','2番線の案内に、「風見の丘」と書いてあるね。'],['1番線','1番線は、ことり台のほうへ行く電車だよ。'],['どちらでもいい','のりばで、電車の向きがちがうよ。']]},
+ {a:'read',s:()=>signs(),q:'くるみ坂に行くよ。どののりばに行く？',o:[['1番線','1番線の案内に、「くるみ坂」と書いてあるね。'],['2番線','2番線は、しずく浜のほうへ行く電車だよ。'],['早く来たほう','向きがちがうと、遠くに行ってしまうよ。']]},
+ {a:'read2',s:()=>board({rows:TR(1),H:{dest:3}}),q:'星見橋に行くよ。どの電車に乗る？',o:[['10時8分の各駅停車','各駅停車は、全部の駅に止まるよ。'],['10時5分の快速','快速の列を見てみてね。星見橋に、丸がないよ。'],['どちらでもいい','快速は、止まらない駅があるよ。']]},
+ {a:'read2',s:()=>board({rows:TR(1),H:{dest:4}}),q:'あんず町に、早く着きたいよ。どの電車に乗る？',o:[['10時5分の快速','快速は、あんず町に止まるね。先に来るよ。'],['10時8分の各駅停車','各駅停車でも行けるよ。でも、早く着くのは快速だね。'],['乗れる電車はない','下の図を見てみてね。あんず町には、両方の電車が止まるよ。']]},
+ {a:'fare',s:()=>sMap({dest:5,mode:'fare',title:'運賃表（こだま池駅から）'}),q:'風見の丘まで行くよ。何円のきっぷを買う？',o:[['210円','風見の丘の下に、210と書いてあるね。'],['240円','240円は、しずく浜までの運賃だよ。'],['170円','170円だと、とちゅうの駅までだよ。']]},
+ {a:'fare',s:()=>machine({ph:'pick'}),q:'中学生は、「おとな」と「こども」の、どちらのきっぷを買う？',o:[['おとな','中学生からは、「おとな」の運賃だよ。'],['こども','「こども」は、小学生までの運賃だよ。'],['どちらでもいい','年齢などで、決まっているよ。']]},
+ {a:'gate',s:()=>gates(),q:'きっぷを持っているよ。どの改札機を通る？',o:[['「きっぷ・IC」の改札機','きっぷを入れるところがある改札機だよ。'],['「IC専用」の改札機','ここには、きっぷを入れるところがないよ。'],['赤い印の改札機','赤い印は、こちらから通れない印だよ。']]},
+ {a:'gate',s:()=>gateTop({pay:'ic',ph:'done',low:1}),q:'ICカードをタッチしたら、ドアが閉まったよ。どうする？',o:[['駅員さんに話す','駅員さんが、カードを見てくれるよ。画面の文字も見てみてね。'],['おして通る','むりに通ると、けがをするかも。一度下がろう。'],['そのまま待つ','待っていても、ドアは開かないよ。後ろの人にも気をつけてね。']]},
+ {a:'plat',s:()=>platform({train:1,open:1,people:put('b',510,440,.94)+put('c',430,488,1)}),q:'電車のドアが開いたよ。どうする？',o:[['ドアの横で、降りる人を待つ','降りる人が先だね。待ったほうが、早く乗れるよ。'],['すぐに乗る','降りる人とぶつかってしまうよ。'],['ドアの真ん中で待つ','真ん中は、降りる人が通るところだよ。']]},
+ {a:'plat',s:()=>platform({after:dropArt()}),q:'線路に帽子を落としたよ。どうする？',o:[['駅員さんに伝える','道具を使って、安全に取ってくれるよ。'],['線路に降りて取る','電車が急に来ることがあるよ。絶対に降りないでね。'],['手をのばして取る','ホームから落ちるかもしれないよ。']]},
+ {a:'car',s:()=>inside({next:3,ph:1}),q:'電車の中で、家の人から電話がかかってきたよ。どうする？',o:[['降りてから、かけ直す','電車を降りてから、ゆっくり話せるね。'],['小さい声で話す','小さい声でも、通話はひかえるのがマナーだよ。'],['ずっと鳴らしておく','音が続くと、まわりの人が気になるね。']]},
+ {a:'car',s:()=>inside({next:4,stop:1,open:0,sleep:1,sit:1}),q:'降りる駅を、過ぎてしまったよ。どうする？',o:[['次の駅で降りて、駅員さんに話す','もどり方を教えてもらえるよ。だれにでもあることだよ。'],['だまって、終点まで乗る','もっと遠くに行ってしまうよ。次の駅で降りよう。'],['走っている電車のドアを開ける','とても危ないよ。次の駅まで待ってね。']]}
+];
+// 絵（data から使うもの）
+function flowArt(){let g=hall()+rect(20,30,960,460,'#fff',18);const P=STEPS.map((s,i)=>[118+(i%5)*190,i<5?150:380]);P.forEach((p,i)=>{if(i>4)p[0]=118+(8-i)*190+95});
+  g+=`<path d="M118 150H878Q960 150 960 265T783 380H213" fill="none" stroke="${C.line}" stroke-width="16" stroke-linejoin="round"/>`;
+  STEPS.forEach((s,i)=>{const[x,y]=P[i];g+=num(i+1,x,y,32,'#fff')+`<circle cx="${x}" cy="${y}" r="32" fill="none" stroke="${C.ink}" stroke-width="8"/>`+tx(s,x,y+84,34,{max:170})});return svg(g,'電車に乗る9つの順番')}
+function helpArt(){let g=hall();[['すみません。','声をかける'],['何があったか','「乗り過ごしました。」'],['してほしいこと','「もどり方を教えてください。」']].forEach(([a,b],i)=>{const y=24+i*162;g+=rect(330,y,640,142,'#fff',20,`stroke="${C.ink}" stroke-width="4"`)+num(i+1,386,y+71,32,C.ink,'#fff')+tx(a,440,y+62,36,{anchor:'start'})+tx(b,440,y+116,28,{anchor:'start',fill:'#4a5670',max:510})});return svg(g+move(170,500,1.9,shadow(0,0)+folk('me',{mood:'talk',bag:'b'})),'駅員さんへの話し方')}
+function phoneArt(){let g=hall()+rect(520,60,330,360,'#5b7089',18)+rect(544,84,282,96,'#fff',10)+tx('駅員さんと話す',685,146,34,{max:260})+rect(566,204,110,180,C.dark,10)+Array.from({length:6},(_,i)=>rect(584,224+i*24,74,8,C.metalD,4)).join('')+`<circle cx="756" cy="282" r="46" fill="${C.yel}" stroke="#fff" stroke-width="7"/><path d="M736 268q0-10 10-10l6 14-6 6q6 14 18 18l6-8 13 6q0 12-11 12-32-4-36-38Z" fill="${C.ink}"/>`+tx('おす',756,372,26,{fill:'#fff'});return svg(g+put('me',330,506,1.55,{v:'b',bag:'b'}),'駅員さんと話す機械')}
+function dropArt(){return `<g transform="translate(560 324) scale(1.1)"><path d="M-34 0Q-30-34 0-34T34 0Z" fill="${C.line}"/><path d="M20-4H62q-6 10-30 8H-34Z" fill="#a63a1b"/></g>`+put('me',440,470,1,{v:'b',bag:'b'})+`<g transform="translate(560 262)"><path d="M-14-60h28l-6 40h-16Z" fill="${C.ink}"/><circle cy="-6" r="9" fill="${C.ink}"/></g>`}
+
+// ── 画面の動き ──
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const REDUCE=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
+const main=$('#main'),sheet=$('#sheet'),intro=$('#intro');
+let cfg=Object.assign({n:3,bal:120,door:0},store.get('cfg',{}));
+let ruby=store.get('ruby',true),spk=store.get('spk',true);
+let acts={},backTo=null,tick=null,alive=0;
+const spkb=t=>`<button type="button" class="spk" data-act="spk" data-t="${esc(t)}" aria-label="読み上げ：${esc(t)}">${ic('spk')}</button>`;
+// 文＋小さい読み上げボタン
+const S=(t,cls='',tag='p')=>`<div class="ln ${cls}">${spkb(t)}<${tag}>${R(t)}</${tag}></div>`;
+const B=(act,arg,label,cls='',icon='')=>`<button type="button" class="btn ${cls}" data-act="${act}" data-arg="${esc(String(arg??''))}">${icon?ic(icon):''}<span>${R(label)}</span></button>`;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const done=(()=>{try{return new Set(JSON.parse(sessionStorage.getItem('nori5_done')||'[]'))}catch(e){return new Set()}})();
+const markDone=k=>{done.add(k);try{sessionStorage.setItem('nori5_done',JSON.stringify([...done]))}catch(e){}};
+let nowText='';
+function setNow(t){nowText=t;$('#now span').innerHTML=R(t)}
+function toast(t){const e=$('#toast');e.innerHTML=R(t);e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2800)}
+function screen(html,{now,back,on,cls=''}){Voice.stop();alive++;tick=null;main.className=cls;main.innerHTML=html;acts=on||{};backTo=back||null;$('#back').hidden=!back;setNow(now)}
+let last=0;
+requestAnimationFrame(function loop(t){const dt=Math.min(last?(t-last)/1000:0,1/30);last=t;if(tick&&sheet.hidden&&intro.hidden)tick(dt);requestAnimationFrame(loop)});
+// ── 絵と文の画面 ──
+let T=null; // いまの練習
+const strip=()=>T?`<ol class="strip" aria-label="進みぐあい">${STEPS.map((s,i)=>`<li class="${i===T.step?'on':i<T.step?'was':''}" ${i===T.step?'aria-current="step"':''}><i>${i<T.step?'<svg viewBox="0 0 24 24"><path d="M6 12l4 5 8-10"/></svg>':i+1}</i><b>${R(s)}</b></li>`).join('')}</ol>`:'';
+function view({now,scene,panel,on,back,cls=''}){const keep=main.classList.contains('play')&&$('#stage')&&$('#strip')&&!!$('#strip').innerHTML===!!T;
+  if(keep){Voice.stop();alive++;tick=null;acts=on||{};backTo=back||null;$('#back').hidden=!back;setNow(now);$('#strip').innerHTML=strip();$('#stage').innerHTML=scene;$('#panel').innerHTML=panel;$('#panel').className='scroll '+cls;$('#panel').scrollTop=0}
+  else screen(`<div id="strip" ${T?'':'hidden'}>${strip()}</div><section id="stage">${scene}</section><section id="panel" class="scroll ${cls}">${panel}</section>`,{now,back,on,cls:'play'});
+  $('#strip').hidden=!T}
+const pn=(tx,bt)=>`<div class="ptx">${tx}</div>${bt?`<div class="pbt">${bt}</div>`:''}`;
+const fbx=f=>f?`<div class="fb ${f[0]?'good':''}" role="status">${spkb(f[1])}<p><b>${R(f[0]?'○ いいね。':'もう一度。')}</b>${R(f[1])}</p></div>`:'';
+// 絵の中から選ぶ。ids:選べるもの ok:答え why:理由
+function ask({step,now,scene,text,ids,ok,why={},good,next,label='次へ',back=tripQuit}){
+  if(step!=null)T.step=step;const no=new Set();let fin=null,hint=T&&T.mode==='g',fb=null;
+  const draw=()=>{const H={};if(!fin)ids.forEach(i=>H[i]={here:hint&&ok.includes(i),no:no.has(i)});else H[fin]={ok:1};
+    view({now:fin?'「'+label+'」をおすと、進むよ':now,scene:scene(H),back,panel:pn(S(text,'big')+fbx(fb),fin?B('next','',label,'main','next'):hint?'':B('hint','','ヒント','sub','bulb')),
+      on:{hot:id=>{if(fin||!ids.includes(id))return;if(ok.includes(id)){fin=id;fb=[1,typeof good==='function'?good(id):good];SFX.good()}else{no.add(id);miss();fb=[0,why[id]||'ほかのところも、見てみてね。'];SFX.think()}draw()},hint:()=>{hint=true;hinted();SFX.tap();draw()},next:()=>next(fin)}})};draw()}
+// ボタンから選ぶ。o:[文,理由] はじめが答え
+function choose({step,now,scene,q,o,next,label='次へ',back=tripQuit,head='',onDone,open=false}){
+  if(step!=null)T.step=step;let ord=shuffle(o.map((_,i)=>i));if(cfg.n===2)ord=ord.filter(i=>i<2);const no=new Set();let sel=null,hint=T&&T.mode==='g',first=true;
+  const draw=()=>{const fin=sel===0;view({now:fin?'「'+label+'」をおすと、進むよ':now,back,cls:'ch',scene:scene(sel),
+    panel:pn(head+S(q,'big')+(fin?fbx([1,o[0][1]]):''),fin?B('next','',label,'main','next'):'')+(fin?'':`<div class="opts">${ord.map(i=>`<div class="optw">${spkb(o[i][0])}<button type="button" class="opt ${no.has(i)?'no':''} ${hint&&i===0?'hint':''}" data-act="o" data-arg="${i}">${hint&&i===0?`<em>${R('おすすめ')}</em>`:''}<span>${R(o[i][0])}</span></button></div>`).join('')}</div>`)+(!fin&&sel!=null?fbx([0,o[sel][1]]):''),
+    on:{o:i=>{sel=+i;if(sel===0){SFX.good();onDone&&onDone(first)}else{first=false;no.add(sel);if(T)miss();SFX.think()}draw();if(sel)requestAnimationFrame(()=>$('#panel .fb')?.scrollIntoView({block:'nearest'}))},next}})};draw()}
+const hinted=()=>{if(T)T.hint[T.step]=1};
+const miss=()=>{if(T)T.miss[T.step]=(T.miss[T.step]||0)+1};
+const tell=({step,now,scene,text,label='次へ',next,back=tripQuit,extra=''})=>{if(step!=null&&T)T.step=step;view({now,scene,back,panel:pn(S(text,'big')+extra,B('next','',label,'main','next')),on:{next}})};
+// ── 最初の画面 ──
+function home(){T=null;screen(`<div class="scroll homewrap"><header class="title"><svg class="plate" viewBox="0 0 640 236" role="img" aria-label="電車に乗ろう">${rect(4,4,632,228,'#fff',20,`stroke="${C.ink}" stroke-width="8"`)}${tx('電車に乗ろう',320,118,78,{max:560})}${rect(8,146,624,26,C.line)}<path d="M320 134l34 25-34 25z" fill="#fff"/>${tx('駅に行く',34,212,27,{anchor:'start'})}${tx('改札を出る',606,212,27,{anchor:'end'})}</svg></header>
+  <div class="gates">
+   <button class="gate" data-act="watch"><div class="th">${signs()}</div><strong>${R('見るだけ')}</strong><small>${R('絵の説明を見るよ')}</small></button>
+   <button class="gate" data-act="try"><div class="th">${platform({train:1,k:'local',open:1,labels:false,me:put('me',650,470,1.05,{v:'b',bag:'b'}),people:put('a',330,452,.94,{v:'b'})})}</div><strong>${R('さわって試す')}</strong><small>${R('電車に乗る練習をするよ')}</small></button>
+   <button class="gate" data-act="quiz"><div class="th">${svg(hall()+[['1','ア'],['2','イ'],['3','ウ']].map(([n,t],i)=>rect(400,40+i*150,480,122,i===1?C.yel:'#fff',18,`stroke="${C.ink}" stroke-width="7"`)+num(t,474,101+i*150,36,C.ink,'#fff')+rect(540,92+i*150,[270,210,290][i],18,C.ink,9)).join('')+put('me',210,500,1.95,{arm:'',mood:'normal',bag:'b'}))}</div><strong>${R('問題')}</strong><small>${R('どうするか、考えるよ')}</small></button>
+  </div><button class="adult" data-act="adult">${R('先生・家の人へ')}</button></div>`,{now:'やりたいものを選んでね',on:{watch:watchMenu,try:tripDest,quiz:quizTop,adult:adultPage},cls:'home'})}
+// ── 見るだけ ──
+function watchMenu(){T=null;screen(`<div class="scroll menuwrap"><div class="cards">${W.map((w,i)=>`<button class="card" data-act="go" data-arg="${i}"><div class="th">${w.pages[w.k==='map'?1:w.k==='out'?2:0].s()}</div><strong>${R(w.name)}</strong><small>${R(w.lead)}</small>${done.has('w'+w.k)?`<em class="okm">${R('見たよ')}</em>`:''}</button>`).join('')}</div></div>`,{now:'見たい説明を選んでね',back:home,on:{go:i=>watch(+i,0)}})}
+const dots=(n,i)=>`<div class="dots" aria-label="${n}枚中${i+1}枚目">${Array.from({length:n},(_,k)=>`<i class="${k===i?'on':k<i?'was':''}"></i>`).join('')}</div>`;
+function watch(i,p){const w=W[i],g=w.pages[p],end=p===w.pages.length-1;if(end)markDone('w'+w.k);
+  view({now:`「${w.name}」を見ているよ`,back:watchMenu,cls:end&&w.term?'tm':'',scene:g.s(),
+    panel:pn(dots(w.pages.length,p)+S(g.t,'big')+(end&&w.term?`<div class="term"><small>${R('教科書の言葉')}</small>${S(w.term[0]+'。'+w.term[1]).replace(/<p>[\s\S]*<\/p>/,`<p><b>${R(w.term[0])}</b>${R(w.term[1])}</p>`)}</div>`:''),
+      (end?(i<W.length-1?B('w',i+1,'次の説明','main','next'):B('t','','さわって試す','main','next')):B('p',p+1,'次へ','main','next'))+(p?B('p',p-1,'もどる','sub','back'):'')+(end?B('m','','説明を選ぶ','sub'):'')),
+    on:{p:x=>watch(i,+x),w:x=>watch(+x,0),m:watchMenu,t:tripDest}});
+  if(w.k==='wait'&&p)openDoors(1)}
+// ── さわって試す：準備 ──
+let pre={};
+const pick3=(cls,cards)=>`<div class="scroll menuwrap"><div class="cards ${cls}">${cards.map((c,i)=>`<button class="card" data-act="go" data-arg="${i}"><div class="th">${c[0]}</div><strong>${R(c[1])}</strong><small>${R(c[2])}</small>${c[3]?`<em class="okm">${R(c[3])}</em>`:''}</button>`).join('')}</div></div>`;
+function tripDest(){T=null;screen(pick3('c3',DEST.map(d=>[outside(d),d.p,ST[d.i]+'駅',done.has('d'+d.i)?'行ったよ':''])),{now:'どこへ行くか、選んでね',back:home,on:{go:i=>{pre.d=DEST[+i];tripPay()}}})}
+function tripPay(){screen(pick3('c2',[[svg(hall()+ticket(pre.d.i,500,270,4.600)),'きっぷ','券売機で買うよ'],[svg(hall()+card(500,270,3.800)),'ICカード','残高を見て、タッチするよ']]),{now:'どちらで乗るか、選んでね',back:tripDest,on:{go:i=>{pre.pay=+i?'ic':'ticket';tripMode()}}})}
+function tripMode(){screen(pick3('c3',[
+  [svg(hall()+hot('x',300,170,400,220,rect(300,170,400,220,'#fff',24,`stroke="${C.ink}" stroke-width="7"`)+num(1,500,280,64,C.line,'#fff'),'',{here:1}).replace(/role="button" tabindex="0" data-act="hot" data-arg="x"/,'')),'1つずつ','おすところに「ここ」と出るよ'],
+  [svg(hall()+put('me',500,510,2.3,{v:'f',bag:'b'})),'自分で進める','こまったら、ヒントを見られるよ'],
+  [svg(hall()+put('me',330,510,2.2,{v:'f',bag:'b',mood:'worry'})+put('staff',690,510,2.2,{})),'困ったことが起きる','駅員さんに話す練習もするよ']]),{now:'進め方を選んでね',back:tripPay,on:{go:i=>start(['g','s','t'][+i])}})}
+function start(mode){const d=pre.d,dir=d.i>HERE?1:-1;T={d,dest:d.i,dir,pay:pre.pay,mode,step:0,miss:{},hint:{},fare:fareTo(d.i),bal:cfg.bal,told:null};
+  if(mode==='t'){const L=['late'];if(T.pay==='ticket')L.push('lost');if(d.i!==0&&d.i!==6)L.push('over');const prev=store.get('tr','');const M=L.length>1?L.filter(x=>x!==prev):L;T.tr=shuffle(M)[0];store.set('tr',T.tr)}
+  sMapStep()}
+function tripQuit(){const t=T;if(!t)return home();const old={acts,backTo,nowText,html:0};
+  sheet.hidden=false;document.body.classList.add('desk');sheet.innerHTML=`<div class="tin conf">${S('練習をやめて、最初の画面にもどる？','big')}<div class="foot">${B('no','','練習を続ける','main')}${B('yes','','やめる','sub')}</div></div>`;setNow('どちらか選んでね');
+  shActs={no:()=>{closeSheet();setNow(old.nowText)},yes:()=>{closeSheet();home()}}}
+// ── 1 行き先 ──
+const dn=()=>ST[T.dest];
+function sMapStep(){ask({step:0,now:`路線図で、「${dn()}」をさがしてね`,text:`${T.d.p}に行くよ。降りる駅は、${dn()}だよ。路線図の、${dn()}をおしてね。`,ids:ST.map((_,i)=>'s'+i).filter(x=>x!=='s'+HERE),ok:['s'+T.dest],
+  why:{},scene:H=>sMap({H,dest:Object.values(H).some(h=>h.ok)?T.dest:null}),good:`${dn()}は、${T.dir>0?'しずく浜':'ことり台'}方面だね。`,next:()=>T.pay==='ic'?sIC1():sFare()})}
+// ── 2 お金（きっぷ） ──
+function sFare(){ask({step:1,now:'運賃表で、行き先の数字を見てね',text:`${dn()}までの運賃は、いくらかな？ ${dn()}の数字をおしてね。`,ids:ST.map((_,i)=>'s'+i).filter(x=>x!=='s'+HERE),ok:['s'+T.dest],scene:H=>sMap({H,dest:Object.values(H).some(h=>h.ok)?T.dest:null,mode:'fare',title:'運賃表（こだま池駅から）'}),good:`${T.fare}円のきっぷを買えば、いいね。`,next:sBuy})}
+function sBuy(){ask({step:1,now:`${T.fare}円のボタンをおしてね`,text:`券売機だよ。${dn()}までの金額をおしてね。`,ids:['f170','f210','f240'],ok:['f'+T.fare],scene:H=>machine({ph:'pick',H}),why:{f170:'それだと、たりないよ。運賃表の数字を思い出してね。',f210:`${T.fare}円のボタンをさがしてね。`,f240:`${T.fare}円のボタンをさがしてね。`},good:'次は、お金を入れるよ。',next:()=>sPay(0,[])})}
+function sPay(paid,used){const need=T.fare-paid,left=WALLET.filter(([id])=>!used.includes(id));
+  const rec=(left.find(([,v])=>v>=need&&v<=500)||left.find(([,v])=>v===100)||left.sort((a,b)=>b[1]-a[1])[0])[0];const H={};left.forEach(([id])=>H[id]={here:T.mode==='g'&&id===rec});
+  view({now:'お金をおして、入れてね',back:tripQuit,scene:machine({ph:'pay',fare:T.fare,paid,used,H}),panel:pn(S(paid?`あと ${need}円だよ。お金をおしてね。`:`${T.fare}円より多く入れても、おつりが出るよ。お金をおしてね。`,'big')),on:{hot:id=>{const v=WALLET.find(w=>w[0]===id);if(!v)return;SFX.coin();const p=paid+v[1],u=[...used,id];p>=T.fare?sTake(p):sPay(p,u)}}})}
+function sTake(p){SFX.good();view({now:'きっぷとおつりを取ってね',back:tripQuit,scene:machine({ph:'out',fare:T.fare,paid:p,dest:T.dest,H:{take:{here:T.mode==='g'}}}),panel:pn(S(p>T.fare?`きっぷと、おつり${p-T.fare}円が出たよ。おして取ってね。`:'きっぷが出たよ。おして取ってね。','big')),
+  on:{hot:()=>{SFX.tap();tell({now:'「次へ」をおすと、進むよ',scene:svg(hall()+ticket(T.dest,500,250,4.200)),text:'きっぷを買えたね。改札を出るまで、なくさないところに入れておくよ。',next:sGate})}}})}
+// ── 2 お金（ICカード） ──
+function sIC1(){ask({step:1,now:'ICカードをおして、機械に置いてね',text:'ICカードの残高を、たしかめるよ。カードをおしてね。',ids:['card'],ok:['card'],scene:H=>machine({ic:1,ph:H.card&&H.card.ok?'bal':'card',bal:T.bal,H:H.card&&H.card.ok?{}:H}),good:()=>T.bal>=T.fare?`残高は${T.bal}円。運賃は${T.fare}円だから、たりるね。`:`残高は${T.bal}円。運賃は${T.fare}円だから、たりないね。`,next:()=>T.bal>=T.fare?sIC4(1):sIC2()})}
+function sIC2(){const H={m1000:{here:T.mode==='g'},m2000:{}};view({now:'チャージする金額を選んでね',back:tripQuit,scene:machine({ic:1,ph:'bal',bal:T.bal,H}),panel:pn(S('お金を足すことを、チャージと言うよ。金額をおしてね。','big')),on:{hot:id=>{if(!/^m/.test(id))return;SFX.tap();T.amt=+id.slice(1);sIC3(0)}}})}
+function sIC3(paid){view({now:'千円札をおして、入れてね',back:tripQuit,scene:machine({ic:1,ph:'pay',amt:T.amt,paid,used:WALLET.map(w=>w[0]).filter(x=>x!=='b1000'),H:{b1000:{here:T.mode==='g'}}}),panel:pn(S(`${T.amt}円を入れるよ。千円札をおしてね。`,'big')),on:{hot:id=>{if(id!=='b1000')return;SFX.coin();const p=paid+1000;if(p>=T.amt){T.bal+=T.amt;SFX.good();sIC4()}else sIC3(p)}}})}
+function sIC4(skip){view({now:'ICカードを取ってね',back:tripQuit,scene:machine({ic:1,ph:'out',bal:T.bal,H:{card:{here:T.mode==='g'}}}).replace(skip?'チャージできました':'\u0000','カードを取ってね'),panel:pn(S(`残高は、${T.bal}円になっているよ。カードをおして取ってね。`,'big')),on:{hot:()=>{SFX.tap();sGate()}}})}
+// ── 3 改札 ──
+function sGate(){const tk=T.pay==='ticket';ask({step:2,now:'通る改札機を選んでね',text:tk?'きっぷで通れる改札機は、どれかな？':'ICカードで通れる改札機は、どれかな？',ids:['g0','g1','g2'],ok:tk?['g1']:['g1','g2'],scene:H=>gates({H}),why:{g0:'赤い印は、こちらから通れない印だよ。',g2:'「IC専用」には、きっぷを入れるところがないよ。'},good:'青い矢印が、目印だね。',next:()=>sTouch(0)})}
+function sTouch(exit){const tk=T.pay==='ticket',id=tk?'slot':'ic',st=exit?8:2;T.step=st;let hint=T.mode==='g',fb=null;
+  const draw=()=>view({now:tk?'きっぷを、改札機に入れてね':'ICカードを、改札機にタッチしてね',back:tripQuit,scene:gateTop({pay:T.pay,dest:T.dest,exit,H:{slot:{here:hint&&tk},ic:{here:hint&&!tk}}}),panel:pn(S(tk?'「きっぷ」と書いてあるところをおしてね。':'丸く光っているところをおしてね。','big')+fbx(fb),hint?'':B('hint','','ヒント','sub','bulb')),
+    on:{hint:()=>{hint=true;hinted();draw()},hot:x=>{if(x!==id){miss();fb=[0,tk?'そこは、ICカードをタッチするところだよ。':'そこは、きっぷを入れるところだよ。カードは入れないでね。'];SFX.think();draw();return}
+      SFX.gate();if(!tk){if(exit)T.bal-=T.fare;tell({now:'「次へ」をおすと、進むよ',scene:gateTop({pay:'ic',ph:'done',bal:T.bal,exit}),text:exit?`運賃の${T.fare}円が引かれて、残高は${T.bal}円になったよ。`:'「ピッ」と音がしたら、通れるよ。ドアが閉まったら、もう一度タッチするか、駅員さんに聞いてね。',next:exit?finish:sSign})}
+      else if(exit)tell({now:'「次へ」をおすと、進むよ',scene:gateTop({pay:'ticket',ph:'done',dest:T.dest,exit}),text:'きっぷは、出てこないよ。そのまま通って、だいじょうぶ。',next:finish});
+      else{view({now:'出てきたきっぷを取ってね',back:tripQuit,scene:gateTop({pay:'ticket',ph:'done',dest:T.dest,H:{out:{here:T.mode==='g'}}}),panel:pn(S('きっぷが出てきたよ。わすれずに、おして取ってね。','big')),on:{hot:y=>{if(y!=='out')return;SFX.good();tell({now:'「次へ」をおすと、進むよ',scene:gateTop({pay:'ticket',ph:'take',dest:T.dest,msg:'お通りください'}),text:'きっぷを取れたね。降りる駅でも使うから、しまっておくよ。',next:sSign})}}})}}}});draw()}
+// ── 4 のりば ──
+function sSign(){const ok=T.dir>0?'p2':'p1',no=T.dir>0?'p1':'p2';ask({step:3,now:'のりばを選んでね',text:`${dn()}に行くのりばは、どちらかな？ 案内をおしてね。`,ids:['p1','p2'],ok:[ok],scene:H=>signs({H}),why:{[no]:`そちらの案内には、「${dn()}」が書いていないよ。`},good:`${T.dir>0?2:1}番線だね。階段は、手すりを持つと安心だよ。`,next:T.tr==='late'?sLate:sBoard})}
+function sLate(){tell({step:3,now:'電車が遅れているよ。案内を見てね',scene:board({rows:TR(T.dir),late:'電車が、約10分遅れています'}),text:'あれ？ 電車が遅れているみたい。あわてなくて、だいじょうぶ。駅員さんに話してみよう。',label:'駅員さんに話す',next:()=>desk('late',()=>{T.told='late';sBoard()})})}
+const kindOK=k=>stopsAt(k,T.dest);
+function sBoard(){const rows=TR(T.dir),ok=rows.map((r,i)=>kindOK(r.k)?'t'+i:0).filter(Boolean);ask({step:3,now:'乗る電車を選んでね',text:`${dn()}に止まる電車は、どれかな？ 下の図の丸は、止まる駅だよ。`,ids:['t0','t1'],ok,scene:H=>board({rows,H:{...H,dest:T.dest}}),why:{t0:`快速は、${dn()}に止まらないよ。下の図を見てみてね。`},good:id=>ok.length>1?(id==='t0'?`快速は、${dn()}に止まるね。先に来るよ。`:'各駅停車は、全部の駅に止まるね。快速も止まるから、先に来たほうに乗ってもいいよ。'):`各駅停車は、${dn()}に止まるね。`,next:sWait})}
+// ── 5 待つ ──
+function sWait(){ask({step:4,now:'電車を待つ場所を選んでね',text:'ホームに着いたよ。どこで待つ？ 絵の中の場所をおしてね。',ids:['wa','wb','wc'],ok:['wc'],scene:H=>platform({H,people:put('a',330,452,.82,{v:'b'})}),why:{wa:'黄色いブロックの上は、電車に近くて危ないよ。目の不自由な人が通る、大切な目印でもあるよ。',wb:'そこは、降りる人が通るところだよ。ドアの横がいいね。'},good:'黄色いブロックの内側で、ドアの横だね。',next:()=>sTrain(0)})}
+// ── 6 乗る（電車が来る） ──
+const el=id=>document.getElementById(id);
+function openDoors(p){const l=el('dl'),r=el('dr');if(l){l.setAttribute('transform',`translate(${-74*p} 0)`);r.setAttribute('transform',`translate(${74*p} 0)`)}}
+const pos=(e,x,y,s)=>e&&e.setAttribute('transform',`translate(${x} ${y}) scale(${s})`);
+function sTrain(n){const seq=TR(T.dir),tr=seq[Math.min(n,1)],good=kindOK(tr.k),G=T.mode==='g';let ph='come',t=0,fb=null,wait=0;
+  const people=put('a',330,452,.94,{v:'b'},'q1')+['b','c','d'].map((w,i)=>`<g class="al" style="opacity:0">${put(w,500,350,.82,{mood:'normal'},'al'+i)}</g>`).join('');
+  const label=KIND[tr.k];const panel=()=>{const q=ph==='come'?`電車が来るよ。黄色いブロックの内側で、待ってね。`:ph==='alight'?'ドアが開いたよ。いま、どうする？':ph==='ready'?`${label}の、${ST[tr.to]}行きだよ。${dn()}に行くには、どうする？`:ph==='go'?'足元に気をつけて、乗るよ。':'電車が、発車するよ。';
+    const bt=ph==='alight'?(G?B('wait','','降りる人を待つ','main'):B('wait','','降りる人を待つ','sub')+B('ride','','電車に乗る','sub')):ph==='ready'?B('ride','','電車に乗る',G&&good?'main':'sub')+B('skip','','次の電車を待つ',G&&!good?'main':'sub'):'';
+    $('#panel').innerHTML=pn(S(q,'big')+fbx(fb),bt);setNow({come:'電車が来るのを待ってね',alight:'降りる人を見て、選んでね',ready:'この電車に乗るか、選んでね',go:'電車に乗っているよ',leave:'次の電車を待ってね'}[ph])};
+  T.step=ph==='come'?4:5;
+  view({now:'電車が来るのを待ってね',back:tripQuit,scene:platform({k:tr.k,to:tr.to,train:true,people,me:put('me',670,452,.94,{v:'b',bag:'b'},'mep')}),panel:'',on:{
+    wait:()=>{if(ph==='alight'&&!wait){wait=1;SFX.good();fb=[1,'降りる人が先だね。'];panel()}},
+    ride:()=>{if(ph==='alight'){miss();SFX.think();fb=[0,'まだ、降りる人がいるよ。ドアの横で待ってね。'];panel()}else if(ph==='ready'){if(good){T.kind=tr.k;ph='go';t=0;fb=null;SFX.good();panel()}else{miss();SFX.think();fb=[0,`快速は、${dn()}に止まらないよ。`];panel()}}},
+    skip:()=>{if(ph!=='ready')return;if(good){miss();SFX.think();fb=[0,`この電車は、${dn()}に止まるよ。乗って、だいじょうぶ。`];panel()}else{SFX.good();ph='leave';t=0;fb=[1,'次に来る、各駅停車を待とう。'];panel()}}}});
+  const g=el('tr'),me=el('mep'),al=[0,1,2].map(i=>el('al'+i)),alw=$$('.al');const X=x=>g.setAttribute('transform',`translate(${x} 0)`);X(-2900);SFX.train();panel();
+  const path=[[-1,170],[1,860],[-1,60]];let moved=[0,0,0];
+  tick=dt=>{t+=dt;
+    if(ph==='come'){const p=Math.min(t/(REDUCE?.4:3.4),1),e=1-(1-p)**3;X(-2900*(1-e));if(p>=1){const o=Math.min((t-(REDUCE?.4:3.4)-.4)/.8,1);if(o>0)openDoors(o);if(o>=1){ph='alight';T.step=5;$('#strip').innerHTML=strip();SFX.door();t=0;panel()}}}
+    else if(ph==='alight'){const sp=wait?1:.18;al.forEach((a,i)=>{const d=i*.9;const s=moved[i]=Math.min(1,Math.max(0,moved[i]+((t>d||wait)?dt*sp/1.900:0)));if(wait&&i&&moved[i-1]<.42)moved[i]=Math.min(moved[i],.005);const k=moved[i];alw[i].style.opacity=k>.01||i===0?1:0;const a1=Math.min(k/.35,1),b1=Math.max(0,(k-.35)/.65);pos(a,500+(path[i][1]-500)*b1*1.25,350+a1*110+b1*36+Math.abs(Math.sin(k*30))*-3,.82+.2*k);if(k>.96)alw[i].style.opacity=0});
+      if(!wait&&moved[0]>.3)moved[0]=.3;if(moved.every(m=>m>=1)){ph='ready';t=0;fb=null;panel()}}
+    else if(ph==='go'){const k=Math.min(t/1.600,1);const a=Math.min(k/.55,1),b=Math.max(0,(k-.55)/.45);pos(me,670-170*a,452-14*a-88*b,.94-.12*b);const q=el('q1');if(q)pos(q,330+170*Math.max(0,a-.1),452-30*a-70*b,.94-.12*a);if(q&&b>.6)q.style.opacity=0;if(k>=1){tick=null;sRide()}}
+    else if(ph==='leave'){const o=Math.max(0,1-t/.8);openDoors(o);if(t>1.2)X(2700*((t-1.2)/3)**2);if(t>4.3){tick=null;sTrain(n+1)}}
+  }}
+// ── 7 車内・8 降りる ──
+function sRide(){const stops=[];for(let i=HERE+T.dir;i>=0&&i<7;i+=T.dir)if(stopsAt(T.kind,i))stops.push(i);const at=stops.indexOf(T.dest);let ev=shuffle(['bag','phone','seat']).slice(0,at>0?1:2);
+  const base=o=>inside({to:T.dir>0?6:0,...o});
+  const event=(k,nx,next,extra={})=>{const e=EV[k];choose({step:6,now:e.now,scene:x=>base({next:nx,...e.s(x),...extra}),q:e.q,o:e.o,next})};
+  const run=(i)=>{const nx=stops[i];T.step=6;let t=0,x=0;
+    view({now:'次の駅の名前を、たしかめてね',back:tripQuit,scene:base({next:nx,me:{v:'b',bag:'b'}}),panel:pn(S(`次は、${ST[nx]}だよ。${nx===T.dest?'降りる準備をしよう。':`${dn()}は、まだ先だよ。`}`,'big')),on:{}});SFX.run();
+    const sc=el('scn');tick=dt=>{t+=dt;const v=REDUCE?0:Math.min(1,t/.8)*Math.min(1,Math.max(0,4.2-t)/1.2);x=(x-T.dir*420*v*dt)%1000;sc.setAttribute('transform',`translate(${x>0?x-1000:x} 0)`);if(t>4.4){tick=null;arrive1(i)}}};
+  const arrive1=i=>{const nx=stops[i];SFX.door();
+    if(T.tr==='over'&&nx===T.dest)return doze(i);
+    if(i===0&&at>0)return event('door',nx,()=>run(i+1));
+    stopQ(i)};
+  const stopQ=i=>{const nx=stops[i],here=nx===T.dest,G=T.mode==='g';let fb=null,t=0;T.step=7;
+    const draw=()=>view({now:'降りるか、乗っているか、選んでね',back:tripQuit,scene:base({next:nx,stop:1,open:1,me:{v:'b',bag:'b'}}),panel:pn(S('ドアが開いたよ。駅の名前を見て、選んでね。','big')+fbx(fb),B('off','','降りる',G&&here?'main':'sub')+B('stay','','まだ乗っている',G&&!here?'main':'sub')),on:{
+      off:()=>{if(here){SFX.good();sArrive(nx)}else{miss();SFX.think();fb=[0,`ここは、${ST[nx]}だよ。${dn()}は、この先だよ。`];draw()}},stay:()=>{if(here){miss();pass(i)}else{SFX.good();run(i+1)}}}});draw();
+    if(cfg.door&&!G&&here)tick=dt=>{t+=dt;if(t>cfg.door){tick=null;miss();pass(i)}}};
+  // 乗り過ごし
+  const pass=i=>{const nx=stops[i+1];if(nx==null){SFX.think();tell({step:7,now:'終点に着いたよ',scene:base({next:stops[i],stop:1,open:1}),text:`${ST[stops[i]]}は、終点だよ。みんな降りる駅だから、ここで降りようね。`,label:'降りる',next:()=>sArrive(stops[i])});return}
+    tell({step:7,now:'駅を過ぎてしまったよ',scene:base({next:nx,stop:1,open:1}),text:`あれ？ ${dn()}を過ぎて、${ST[nx]}に着いたよ。だれにでもあることだよ。ここで降りて、駅員さんに話そう。`,label:'降りて、駅員さんに話す',next:()=>desk('over',()=>{T.told='over';tell({step:7,now:'反対の電車で、もどっているよ',scene:sMap({dest:T.dest,here:nx}),text:`駅員さんに聞いた電車で、${ST[nx]}から${dn()}にもどれたよ。`,next:()=>sArrive(T.dest)})})})};
+  const doze=i=>{tell({step:6,now:'ねむくなってきたよ',scene:base({next:stops[i],stop:1,sit:1,sleep:1}),text:'電車がゆれて、気持ちがよくて、うとうと……。',label:'目を開ける',next:()=>pass(i)})};
+  // できごと → 駅へ
+  const go=()=>ev.length?event(ev.shift(),stops[0],go):run(0);go()}
+function sArrive(i){ask({step:7,now:'出口の案内をさがしてね',text:`${ST[i]}に着いたよ。改札は、どちらかな？ 案内をおしてね。`,ids:['ex','pl','wc'],ok:['ex'],scene:H=>arrive({at:i,H,dir:T.dir}),why:{pl:'そちらは、反対の電車ののりばだよ。',wc:'お手洗いの案内だよ。改札は、ほかの案内に書いてあるよ。'},good:'「出口・改札口」が、目印だね。',next:T.tr==='lost'?sLost:()=>sOut()})}
+// ── 9 改札を出る ──
+function sLost(){tell({step:8,now:'きっぷが見つからないよ',scene:svg(hall()+put('me',330,512,2,{mood:'worry',bag:'b'})+`<g transform="translate(680 220) scale(2)" fill="none" stroke="${C.gray}" stroke-width="4" stroke-dasharray="9 8">${'<rect x="-66" y="-38" width="132" height="76" rx="5"/>'}</g>`+tx('きっぷ',680,238,44,{fill:C.gray})),text:'あれ？ きっぷがない！ かばんとポケットを、もう一度見よう。それでもなければ、駅員さんに話すよ。',label:'駅員さんに話す',next:()=>desk('lost',()=>{T.told='lost';finish()})})}
+function sOut(){const tk=T.pay==='ticket';ask({step:8,now:'出る改札機を選んでね',text:'改札を出るよ。通れる改札機をおしてね。',ids:['g0','g1','g2'],ok:tk?['g1']:['g1','g2'],scene:H=>gates({H,exit:1}),why:{g0:'赤い印は、こちらから通れない印だよ。',g2:'「IC専用」には、きっぷを入れるところがないよ。'},good:tk?'きっぷを使うのは、これで最後だよ。':'出るときも、ICカードをタッチするよ。',next:()=>sTouch(1)})}
+function finish(){SFX.fan();markDone('d'+T.dest);const m=T.miss,t=T,hh=T.hint;t.step=9;const n=STEPS.filter((_,i)=>!m[i]&&!hh[i]).length;
+  const again={0:'map',1:t.pay==='ic'?'ic':'ticket',2:'gate',3:'board',4:'wait',5:'wait',6:'manner',7:'out',8:'out'};const f=STEPS.findIndex((_,i)=>m[i]);
+  view({now:'電車に乗って、目的地に着いたよ',back:home,cls:'res',scene:outside(t.d),panel:`<div class="ptx">${S(`${t.d.p}に着いたね！`,'big')}${S(t.told?{late:'電車が遅れても、駅員さんに話せたね。',over:'乗り過ごしても、駅員さんに話して、もどれたね。',lost:'きっぷをなくしたことを、駅員さんに話せたね。'}[t.told]:t.mode==='g'?'9つ全部、順番にできたね。':n===9?'9つ全部、1回で選べたね。':n>2?`${n}つは、自分だけで1回で選べたよ。`:'ヒントを見たり、選び直したりして、最後まで進めたね。')}<ul class="rs">${STEPS.map((s,i)=>`<li class="${m[i]||hh[i]?'ag':''}"><b>${R(s)}</b><span>${R(m[i]?'選び直せた':hh[i]?'ヒントでできた':'できた')}</span></li>`).join('')}</ul></div><div class="pbt">${B('n','','ほかの行き先に行く','main','next')}${f>=0?B('w',W.findIndex(w=>w.k===again[f]),'説明を見る','sub'):''}${t.mode==='g'?B('s','','自分で進めてみる','sub'):B('s2','','進め方を選ぶ','sub')}</div>`,on:{n:tripDest,w:i=>{T=null;watch(+i,0)},s:()=>start('s'),s2:()=>{T=null;tripMode()}}})}
+// ── 問題 ──
+let qz=null;
+function quizTop(){T=null;screen(`<div class="scroll qtop"><div class="qart">${svg(hall()+put('me',330,510,2.2,{bag:'b',mood:'normal'})+rect(560,70,330,330,'#fff',30,`stroke="${C.ink}" stroke-width="8"`)+`<path d="M670 190q0-56 56-56t56 52q0 40-56 58v28" fill="none" stroke="${C.line}" stroke-width="26" stroke-linecap="round"/><circle cx="726" cy="336" r="17" fill="${C.line}"/>`,'考えている人')}</div><div class="qtx">${S('絵を見て、どうするか考えるよ。','big')}${S('まちがえても、何回でも選べるよ。')}${B('s',6,'6問やってみる','main','next')}${B('s',12,'12問全部やってみる','sub')}</div></div>`,{now:'問題の数を選んでね',back:home,on:{s:n=>{let L=shuffle(QZ.map((_,i)=>i));if(+n===6){const G={};QZ.forEach((q,i)=>(G[q.a]=G[q.a]||[]).push(i));L=shuffle(Object.values(G).map(g=>shuffle(g)[0]))}qz={L,p:0,first:0,rev:[]};quiz()}}})}
+function quiz(){const id=qz.L[qz.p],q=QZ[id];choose({now:'いいと思うものを選んでね',scene:()=>q.s(),q:q.q,o:q.o,back:quizTop,head:`<div class="qn">${R('問題')} ${qz.p+1} <small>/ ${qz.L.length}</small></div>`,label:qz.p<qz.L.length-1?'次の問題':'結果を見る',onDone:f=>{f?qz.first++:qz.rev.push(id)},next:()=>{qz.p++;qz.p<qz.L.length?quiz():quizEnd()}});if(/ドア/.test(q.q)&&el('dl'))openDoors(1)}
+function quizEnd(){SFX.fan();const list=[...new Set([...qz.rev,...qz.L])].slice(0,3);
+  view({now:'最後まで考えられたね',back:home,cls:'res',scene:outside(DEST[4]),panel:`<div class="ptx">${S(`${qz.L.length}問、全部考えられたね。1回で選べたのは、${qz.first}問だよ。`,'big')}<div class="rem"><small>${R('覚えておきたいこと')}</small>${list.map(i=>S(QZ[i].o[0][1])).join('')}</div></div><div class="pbt">${B('q','','もう一度やる','main','redo')}${B('t','','さわって試す','sub')}${B('h','','最初の画面へ','sub')}</div>`,on:{q:quizTop,t:tripDest,h:home}})}
+// ── 駅員さんに話す（いつでも開ける） ──
+let shActs={},dk=null;
+function closeSheet(){Voice.stop();sheet.hidden=true;sheet.innerHTML='';document.body.classList.remove('desk');$('#back').hidden=!backTo}
+function desk(k,after){Voice.stop();dk={c:k?CASES.find(c=>c.k===k):null,s:k?1:0,after,now:nowText,no:new Set(),fb:null};sheet.hidden=false;document.body.classList.add('desk');deskDraw()}
+const inTrip=s=>T?s.replace(/星見橋/g,dn()).replace(/170円/g,T.fare+'円'):s;
+function deskClose(){const n=dk.now;closeSheet();setNow(n)}
+function deskDraw(){Voice.stop();const c=dk.c,G=T&&T.mode==='g'&&dk.after;let h='',now='';
+  const st=n=>`<ol class="tsteps">${['声をかける','何があったか','お願い','言ってみる'].map((x,i)=>`<li class="${i===n?'on':i<n?'was':''}"><i>${i+1}</i><b>${R(x)}</b></li>`).join('')}</ol>`;
+  const opts=(L,act)=>`<div class="opts col">${dk.ord.map(i=>`<div class="optw">${spkb(inTrip(L[i]))}<button type="button" class="opt ${dk.no.has(i)?'no':''}" data-act="${act}" data-arg="${i}"><span>${R('「'+inTrip(L[i])+'」')}</span></button></div>`).join('')}</div>`;
+  const fresh=()=>{dk.no=new Set();dk.fb=null;dk.ord=shuffle([0,1,2]);if(cfg.n===2)dk.ord=dk.ord.filter(i=>i<2)};
+  const two=(m,r)=>`<div class="d2"><div class="dface">${staffFace(m)}<b>${R('駅員さん')}</b></div><div class="dr">${r}</div></div>`;
+  if(dk.s===0){now='何があったか、選んでね';h=S('駅員さんに話す練習だよ。何があったかな？','big')+`<div class="cs">${CASES.map((x,i)=>`<button type="button" class="cbtn" data-act="c" data-arg="${i}">${R(x.name)}</button>`).join('')}</div><div class="foot">${B('x','','とじる','sub')}</div>`}
+  if(dk.s===1){now='「すみません。」と、声をかけてね';h=st(0)+two('normal',S('まず、駅員さんに声をかけるよ。声に出して言ってみてね。','big')+`<div class="bigsay">${S('すみません。')}</div>`)+`<div class="foot">${dk.after?'':B('b0','','もどる','sub','back')}${B('n2','','言ってみた','main','next')}</div>`}
+  if(dk.s===2||dk.s===3){const w=dk.s===2;if(!dk.ord)fresh();now=w?'何があったか、伝わる文を選んでね':'してほしいことが、伝わる文を選んでね';h=st(w?1:2)+two(dk.fb?'normal':'smile',S(w?'「はい、どうしましたか。」 どの文が、いちばん伝わるかな？':'どうしてほしいかを、丁寧に聞くよ。どの文がいいかな？','big')+opts(w?c.what:c.ask,'o')+(dk.fb?fbx(dk.fb):''))+`<div class="foot">${B('b','','もどる','sub','back')}</div>`}
+  if(dk.s===4){now='続けて、声に出して言ってみてね';h=st(3)+two('smile',S('続けて、声に出して言ってみてね。','big')+`<div class="bigsay">${['すみません。',inTrip(c.what[0]),inTrip(c.ask[0])].map(x=>S(x)).join('')}</div>`+S('言いにくいときは、この画面を見せてもいいよ。'))+`<div class="foot">${B('b','','もどる','sub','back')}${B('ok','','言ってみた','main','next')}</div>`}
+  if(dk.s===5){now='駅員さんの話を読んでね';h=two('talk',`<div class="reply">${S(inTrip(T&&dk.after&&c.k==='late'&&T.dir?c.re:c.re))}</div><div class="term"><small>${R('知っておこう')}</small>${S(c.know)}</div>`)+`<div class="foot">${dk.after?'':B('again','','ほかの話もする','sub','redo')}${B(dk.after?'after':'x','',dk.after?'続きへ':'とじる','main','next')}</div>`}
+  sheet.innerHTML=`<div class="scroll tin s${dk.s}">${h}</div>`;setNow(now);
+  const step=s=>{dk.s=s;dk.ord=null;dk.fb=null;dk.no=new Set();deskDraw()};
+  shActs={c:i=>{dk.c=CASES[i];step(1)},n2:()=>step(2),b0:()=>step(0),b:()=>step(dk.s-1),x:deskClose,again:()=>step(0),ok:()=>{SFX.good();step(5)},after:()=>{const f=dk.after;closeSheet();f()},
+    o:i=>{i=+i;if(i===0){SFX.good();step(dk.s+1)}else{SFX.think();dk.no.add(i);dk.fb=[0,dk.s===2?WHY_WHAT:WHY_ASK];deskDraw();requestAnimationFrame(()=>$('#sheet .fb')?.scrollIntoView({block:'nearest'}))}}}}
+// ── 最初の説明 ──
+const INTRO=[
+ {h:'何がわかるの？',t:'駅に行ってから、改札を出るまでを、練習できるよ。',s:()=>flowArt()},
+ {h:'練習だから、安心',t:'駅も路線も、つくりものだよ。まちがえても、何回でもやり直せるよ。',s:()=>platform({train:1,k:'local',me:put('me',670,452,.94,{v:'b',bag:'b'}),people:put('a',330,452,.94,{v:'b'})})},
+ {h:'さわり方',t:'絵の中の、おしたいところを指でおすよ。わからないときは、「ヒント」を見てね。',s:()=>gates({H:{g1:{here:1}}})},
+ {h:'上のボタン',t:'いつでも、おしていいよ。',keys:1}];
+let inI=0,inNow='';
+function openIntro(){Voice.stop();inI=0;intro.hidden=false;introDraw()}
+function closeIntro(){Voice.stop();intro.hidden=true;intro.innerHTML='';try{sessionStorage.setItem('nori5_intro','1')}catch(e){}}
+function introDraw(){Voice.stop();const p=INTRO[inI],end=inI===INTRO.length-1;
+  const K=[[ic('talk'),'駅員さん','困ったときの言い方を、練習できるよ'],[ic('spk'),'読み上げ','文の横のボタンで、声が聞けるよ。ここで出し消しできるよ'],['<b class="aic">あ</b>','ふりがな','出したり、消したりできるよ'],[ic('note'),'音','音を消せるよ'],[ic('help'),'説明','この説明を、もう一度見られるよ']];
+  intro.innerHTML=`<div class="ibox" role="dialog" aria-modal="true" aria-label="説明"><div class="ih">${dots(INTRO.length,inI)}<button type="button" class="skip" data-act="skip">${R(end?'とじる':'飛ばす')}</button></div><div class="iart">${p.keys?`<ul class="keys">${K.map(k=>`<li><i>${k[0]}</i><div><b>${R(k[1])}</b><span>${R(k[2])}</span></div></li>`).join('')}</ul>`:p.s().replace(/role="button" tabindex="0" data-act="hot"/g,'')}</div><div class="itx"><h2>${R(p.h)}</h2>${S(p.t,'big')}<div class="foot">${inI?B('ib','','もどる','sub','back'):''}${end?B('skip','','始める','main','next'):B('in','','次へ','main','next')}</div></div></div>`}
+const introActs={skip:closeIntro,in:()=>{inI++;introDraw()},ib:()=>{inI--;introDraw()}};
+// ── 先生・家の人へ ──
+const SETS=[['n','選ぶ文の数','つ',2,3,1],['bal','ICカードの、はじめの残高','円',0,20000,10],['door','降りる駅で、ドアが開いている時間（0なら、選ぶまで待つ）','秒',0,60,5]];
+function adultPage(){T=null;screen(`<div class="scroll adultp"><article>
+ <h2>${R('ねらい')}</h2><p>${R('駅に行ってから、降りた駅の改札を出るまでを、自分でできるようになることを目的にしています。まちがえても責める言葉や大きな警告音は出ません。')}</p>
+ <h2>${R('使い方の例')}</h2><ol><li>${R('「見るだけ」を大きな画面に映して、全員で流れを見る。')}</li><li>${R('「さわって試す」の「1つずつ」で練習し、次に「自分で進める」を試す。')}</li><li>${R('「駅員さん」のボタンで言い方を選び、二人組で声に出して練習する。')}</li><li>${R('実習や校外学習の前に、下の「地域でちがうこと」を、使う駅で確かめる。')}</li></ol>
+ <h2>${R('設定（この端末だけに残ります）')}</h2>
+ ${SETS.map(([k,l,u])=>`<div class="set"><span>${R(l)}</span><div class="stp"><input id="i_${k}" inputmode="numeric" pattern="[0-9]*" value="${cfg[k]}" aria-label="${l}"><em>${R(u)}</em><button type="button" data-act="up" data-arg="${k}" aria-label="ふやす">△</button><button type="button" data-act="dn" data-arg="${k}" aria-label="へらす">▽</button></div></div>`).join('')}
+ <h2>${R('地域や会社でちがうこと')}</h2><p>${R('このアプリの路線、駅、運賃は、すべて架空です。実際に乗る前に、使う駅で次のことを確かめてください。')}</p>
+ <table><tbody>${[
+  ['きっぷの形','改札機に入れるきっぷと、QRコードをかざすきっぷがあります。JR東日本や東武鉄道など7社は、2027年3月13日から、近距離のきっぷを、かざす方式に変える予定です。JR東日本では、出るときに、かざしてから回収箱に入れます。'],
+  ['ICカードの残高','入るときに必要な残高は、地域でちがいます。初乗り運賃分が必要なところも、少ない残高で通れるところもあります。'],
+  ['電車のドア','ボタンをおして開ける電車があります。閉めるボタンもあります。'],
+  ['ワンマン列車・無人駅','乗るドアと降りるドアが決まっていることがあります。整理券や、車内の運賃箱を使う路線もあります。'],
+  ['並び方','2列、3列など、足元の印に合わせます。ホームドアのある駅もあります。'],
+  ['エスカレーター','「歩かずに立ち止まる」「手すりにつかまる」よう、全国の鉄道会社などが呼びかけています。'],
+  ['優先席と携帯電話','混雑しているときは、優先席の近くで電源を切るよう案内している会社があります。'],
+  ['中学生の運賃','中学生は「おとな」の運賃です。こども用のICカードを持っている場合は、使えなくなる時期を確かめてください。'],
+  ['障害者割引','手帳の種類や、一人か介護者と一緒か、乗る距離などで条件がちがいます。買い方と改札の通り方を、駅の窓口で確かめてください。'],
+  ['乗り過ごしたとき','もどるときの運賃の扱いは、会社や、きっぷの種類でちがいます。係員に申し出ることが前提です。'],
+  ['きっぷをなくしたとき','同じ区間のきっぷを買い直すことがあります。JRでは、1年以内に見つかると、手数料を引いて払い戻される場合があります。'],
+  ['遅延証明書','駅で配る会社と、ホームページで発行する会社があります。']].map(([a,b])=>`<tr><th>${R(a)}</th><td>${R(b)}</td></tr>`).join('')}</tbody></table>
+ <h2>${R('内容の確認に使ったページ')}</h2><ul class="src"><li>JR東日本「きっぷをなくした場合」 jreast.co.jp/kippu/23.html</li><li>JR東日本 旅客営業規則 第291条・第292条（誤乗区間の無賃送還）、きっぷの種類（おとな・こども） jreast.co.jp</li><li>JR東日本「ワンマン列車のご利用方法について」 jreast.co.jp/railway/onemancar/</li><li>JR東日本メディア「改札を通れなかったとき」 media.jreast.co.jp/articles/258</li><li>JR西日本「ICOCA 自動改札機のご利用方法」 jr-odekake.net、「遅延証明書」 westjr.co.jp</li><li>JR九州「障害者割引制度のご案内」 jrkyushu.co.jp</li><li>東急電鉄「安心・快適なご利用のために」 tokyu.co.jp/railway/safety/manner/</li><li>エスカレーター「歩かず立ち止まろう」キャンペーン（2026年7月） jreast.co.jp/press/2026/</li><li>JR東日本「近距離きっぷのQR化」 jreast.co.jp/qr_ticket/、鉄道コム（2026年） tetsudo.com/news/4335/</li></ul>
+ <p class="fine">2026年12月23日に確認しました。変わることがあるので、使う前に各会社のページで確かめてください。</p>
+ <p class="fine">読み上げは「ぴよよみあげ」（chibi-tts / chibi-runtime、Copyright 2026 Sakasegawa、Apache License 2.0）を使います。はじめて使うときに、声のデータを読みこみます。使えないときは、端末の声で読みます。</p></article></div>`,{now:'大人の方へのページです',back:home,on:{up:k=>stp(k,1),dn:k=>stp(k,-1)}});
+  $$('.stp input').forEach(e=>e.addEventListener('change',()=>{const k=e.id.slice(2);setCfg(k,parseInt(e.value.replace(/[０-９]/g,c=>'０１２３４５６７８９'.indexOf(c)),10))}))}
+function setCfg(k,v){const s=SETS.find(x=>x[0]===k);cfg[k]=Number.isFinite(v)?Math.max(s[3],Math.min(s[4],v)):cfg[k];store.set('cfg',cfg);$('#i_'+k).value=cfg[k]}
+const stp=(k,d)=>setCfg(k,cfg[k]+d*SETS.find(x=>x[0]===k)[5]);
+// ── 上のボタン ──
+function readBtn(){if(!Voice.playing)$$('.spk.on').forEach(e=>e.classList.remove('on'))}
+function setTop(){const h=document.documentElement;h.classList.toggle('norb',!ruby);h.classList.toggle('nospk',!spk);
+  $('#read').setAttribute('aria-pressed',spk);$('#read .lb').innerHTML=R('読み上げ')+`<s>${spk?'あり':'なし'}</s>`;$('#read .ibx').innerHTML=ic(spk?'spk':'mute');
+  $('#ruby').setAttribute('aria-pressed',ruby);$('#ruby .lb').innerHTML=`ふりがな<s>${ruby?'あり':'なし'}</s>`;
+  $('#snd').setAttribute('aria-pressed',soundOn);$('#snd .ibx').innerHTML=ic(soundOn?'note':'stop');$('#snd .lb').innerHTML=R(soundOn?'音あり':'音なし')}
+function press(b){audio();
+  if(b.id==='back'){SFX.tap();if(!sheet.hidden){if(dk&&dk.after&&!$('.conf'))return;$('.conf')?shActs.no():deskClose()}else backTo&&backTo();return}
+  if(b.id==='talk'){SFX.tap();desk(null,null);return}
+  if(b.id==='read'){spk=!spk;store.set('spk',spk);if(!spk)Voice.stop();setTop();SFX.tap();return}
+  if(b.id==='ruby'){ruby=!ruby;store.set('ruby',ruby);setTop();SFX.tap();return}
+  if(b.id==='snd'){soundOn=!soundOn;store.set('sound',soundOn);if(!soundOn)Voice.stop();setTop();SFX.tap();return}
+  if(b.id==='help'){SFX.tap();openIntro();return}
+  const a=b.dataset.act;if(!a)return;
+  if(a==='spk'){if(b.classList.contains('on')){Voice.stop();return}if(!soundOn){toast('「音なし」になっているよ。上のボタンで変えられるよ。');return}Voice.read([{el:b.nextElementSibling||b,text:P(b.dataset.t)}]);b.classList.add('on');return}
+  const set=!intro.hidden&&intro.contains(b)?introActs:sheet.contains(b)?shActs:acts;if(set[a]){if(b.matches('.btn,.card,.gate,.cbtn'))SFX.tap();set[a](b.dataset.arg,b)}}
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-act]');if(b)press(b)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('g[data-act]')){e.preventDefault();press(e.target)}});
+// 拡大やはずみを止める
+for(const n of['gesturestart','gesturechange'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1||!e.target.closest('.scroll'))e.preventDefault()},{passive:false});
+let lt=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lt<300&&!e.target.closest('button,input,[data-act]'))e.preventDefault();lt=n},{passive:false});
+document.addEventListener('contextmenu',e=>{if(!e.target.matches('input'))e.preventDefault()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)Voice.stop()});
+$('#back').innerHTML=ic('back');$('#help .ibx').innerHTML=ic('help');$('#help .lb').innerHTML=R('説明');$('#talk .ibx').innerHTML=staffFace();$('#talk .lb').innerHTML=R('駅員さんに話す');
+setTop();home();if((()=>{try{return !sessionStorage.getItem('nori5_intro')}catch(e){return true}})())openIntro();
+
+</script>
+</body>
+</html>
