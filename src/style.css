@@ -130,3 +130,4 @@ table{border-collapse:collapse;width:100%;margin-top:6px}th,td{border:1px solid 
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .lic{display:flex;flex-wrap:wrap;gap:4px 24px}.lic a{display:inline-flex;align-items:center;min-height:40px;color:#1f5fa8}
+.cred{margin:6px 0 0;font-size:12px;line-height:1.5;text-align:center;color:#4a5475;overflow-wrap:anywhere}
