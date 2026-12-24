@@ -5,9 +5,10 @@ const main=$('#main'),sheet=$('#sheet'),intro=$('#intro');
 let cfg=Object.assign({n:3,bal:120,door:0},store.get('cfg',{}));
 let ruby=store.get('ruby',true),spk=store.get('spk',true);
 let acts={},backTo=null,tick=null,alive=0;
-const spkb=t=>`<button type="button" class="spk" data-act="spk" data-t="${esc(t)}" aria-label="読み上げ：${esc(t)}">${ic('spk')}</button>`;
+// v:'m' は「やまと」の声（あなたと駅員さんの言葉）
+const spkb=(t,v)=>`<button type="button" class="spk"${v?` data-v="${v}"`:''} data-act="spk" data-t="${esc(t)}" aria-label="読み上げ：${esc(t)}">${ic('spk')}</button>`;
 // 文＋小さい読み上げボタン
-const S=(t,cls='',tag='p')=>`<div class="ln ${cls}">${spkb(t)}<${tag}>${R(t)}</${tag}></div>`;
+const S=(t,cls='',tag='p',v)=>`<div class="ln ${cls}">${spkb(t,v)}<${tag}>${R(t)}</${tag}></div>`;
 const B=(act,arg,label,cls='',icon='')=>`<button type="button" class="btn ${cls}" data-act="${act}" data-arg="${esc(String(arg??''))}">${icon?ic(icon):''}<span>${R(label)}</span></button>`;
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const done=(()=>{try{return new Set(JSON.parse(sessionStorage.getItem('nori5_done')||'[]'))}catch(e){return new Set()}})();
@@ -170,14 +171,14 @@ const inTrip=s=>T?s.replace(/星見橋/g,dn()).replace(/170円/g,T.fare+'円'):s
 function deskClose(){const n=dk.now;closeSheet();setNow(n)}
 function deskDraw(){Voice.stop();const c=dk.c,G=T&&T.mode==='g'&&dk.after;let h='',now='';
   const st=n=>`<ol class="tsteps">${['声をかける','何があったか','お願い','言ってみる'].map((x,i)=>`<li class="${i===n?'on':i<n?'was':''}"><i>${i+1}</i><b>${R(x)}</b></li>`).join('')}</ol>`;
-  const opts=(L,act)=>`<div class="opts col">${dk.ord.map(i=>`<div class="optw">${spkb(inTrip(L[i]))}<button type="button" class="opt ${dk.no.has(i)?'no':''}" data-act="${act}" data-arg="${i}"><span>${R('「'+inTrip(L[i])+'」')}</span></button></div>`).join('')}</div>`;
+  const opts=(L,act)=>`<div class="opts col">${dk.ord.map(i=>`<div class="optw">${spkb(inTrip(L[i]),'m')}<button type="button" class="opt ${dk.no.has(i)?'no':''}" data-act="${act}" data-arg="${i}"><span>${R('「'+inTrip(L[i])+'」')}</span></button></div>`).join('')}</div>`;
   const fresh=()=>{dk.no=new Set();dk.fb=null;dk.ord=shuffle([0,1,2]);if(cfg.n===2)dk.ord=dk.ord.filter(i=>i<2)};
   const two=(m,r)=>`<div class="d2"><div class="dface">${staffFace(m)}<b>${R('駅員さん')}</b></div><div class="dr">${r}</div></div>`;
   if(dk.s===0){now='何があったか、選んでね';h=S('駅員さんに話す練習だよ。何があったかな？','big')+`<div class="cs">${CASES.map((x,i)=>`<button type="button" class="cbtn" data-act="c" data-arg="${i}">${R(x.name)}</button>`).join('')}</div><div class="foot">${B('x','','とじる','sub')}</div>`}
-  if(dk.s===1){now='「すみません。」と、声をかけてね';h=st(0)+two('normal',S('まず、駅員さんに声をかけるよ。声に出して言ってみてね。','big')+`<div class="bigsay">${S('すみません。')}</div>`)+`<div class="foot">${dk.after?'':B('b0','','もどる','sub','back')}${B('n2','','言ってみた','main','next')}</div>`}
+  if(dk.s===1){now='「すみません。」と、声をかけてね';h=st(0)+two('normal',S('まず、駅員さんに声をかけるよ。声に出して言ってみてね。','big')+`<div class="bigsay">${S('すみません。','','p','m')}</div>`)+`<div class="foot">${dk.after?'':B('b0','','もどる','sub','back')}${B('n2','','言ってみた','main','next')}</div>`}
   if(dk.s===2||dk.s===3){const w=dk.s===2;if(!dk.ord)fresh();now=w?'何があったか、伝わる文を選んでね':'してほしいことが、伝わる文を選んでね';h=st(w?1:2)+two(dk.fb?'normal':'smile',S(w?'「はい、どうしましたか。」 どの文が、いちばん伝わるかな？':'どうしてほしいかを、丁寧に聞くよ。どの文がいいかな？','big')+opts(w?c.what:c.ask,'o')+(dk.fb?fbx(dk.fb):''))+`<div class="foot">${B('b','','もどる','sub','back')}</div>`}
-  if(dk.s===4){now='続けて、声に出して言ってみてね';h=st(3)+two('smile',S('続けて、声に出して言ってみてね。','big')+`<div class="bigsay">${['すみません。',inTrip(c.what[0]),inTrip(c.ask[0])].map(x=>S(x)).join('')}</div>`+S('言いにくいときは、この画面を見せてもいいよ。'))+`<div class="foot">${B('b','','もどる','sub','back')}${B('ok','','言ってみた','main','next')}</div>`}
-  if(dk.s===5){now='駅員さんの話を読んでね';h=two('talk',`<div class="reply">${S(inTrip(T&&dk.after&&c.k==='late'&&T.dir?c.re:c.re))}</div><div class="term"><small>${R('知っておこう')}</small>${S(c.know)}</div>`)+`<div class="foot">${dk.after?'':B('again','','ほかの話もする','sub','redo')}${B(dk.after?'after':'x','',dk.after?'続きへ':'とじる','main','next')}</div>`}
+  if(dk.s===4){now='続けて、声に出して言ってみてね';h=st(3)+two('smile',S('続けて、声に出して言ってみてね。','big')+`<div class="bigsay">${['すみません。',inTrip(c.what[0]),inTrip(c.ask[0])].map(x=>S(x,'','p','m')).join('')}</div>`+S('言いにくいときは、この画面を見せてもいいよ。'))+`<div class="foot">${B('b','','もどる','sub','back')}${B('ok','','言ってみた','main','next')}</div>`}
+  if(dk.s===5){now='駅員さんの話を読んでね';h=two('talk',`<div class="reply">${S(inTrip(c.re),'','p','m')}</div><div class="term"><small>${R('知っておこう')}</small>${S(c.know)}</div>`)+`<div class="foot">${dk.after?'':B('again','','ほかの話もする','sub','redo')}${B(dk.after?'after':'x','',dk.after?'続きへ':'とじる','main','next')}</div>`}
   sheet.innerHTML=`<div class="scroll tin s${dk.s}">${h}</div>`;setNow(now);
   const step=s=>{dk.s=s;dk.ord=null;dk.fb=null;dk.no=new Set();deskDraw()};
   shActs={c:i=>{dk.c=CASES[i];step(1)},n2:()=>step(2),b0:()=>step(0),b:()=>step(dk.s-1),x:deskClose,again:()=>step(0),ok:()=>{SFX.good();step(5)},after:()=>{const f=dk.after;closeSheet();f()},
@@ -218,7 +219,9 @@ function adultPage(){T=null;screen(`<div class="scroll adultp"><article>
   ['遅延証明書','駅で配る会社と、ホームページで発行する会社があります。']].map(([a,b])=>`<tr><th>${R(a)}</th><td>${R(b)}</td></tr>`).join('')}</tbody></table>
  <h2>${R('内容の確認に使ったページ')}</h2><ul class="src"><li>JR東日本「きっぷをなくした場合」 jreast.co.jp/kippu/23.html</li><li>JR東日本 旅客営業規則 第291条・第292条（誤乗区間の無賃送還）、きっぷの種類（おとな・こども） jreast.co.jp</li><li>JR東日本「ワンマン列車のご利用方法について」 jreast.co.jp/railway/onemancar/</li><li>JR東日本メディア「改札を通れなかったとき」 media.jreast.co.jp/articles/258</li><li>JR西日本「ICOCA 自動改札機のご利用方法」 jr-odekake.net、「遅延証明書」 westjr.co.jp</li><li>JR九州「障害者割引制度のご案内」 jrkyushu.co.jp</li><li>東急電鉄「安心・快適なご利用のために」 tokyu.co.jp/railway/safety/manner/</li><li>エスカレーター「歩かず立ち止まろう」キャンペーン（2026年7月） jreast.co.jp/press/2026/</li><li>JR東日本「近距離きっぷのQR化」 jreast.co.jp/qr_ticket/、鉄道コム（2026年） tetsudo.com/news/4335/</li></ul>
  <p class="fine">2026年12月23日に確認しました。変わることがあるので、使う前に各会社のページで確かめてください。</p>
- <p class="fine">読み上げは「ぴよよみあげ」（chibi-tts / chibi-runtime、Copyright 2026 Sakasegawa、Apache License 2.0）を使います。はじめて使うときに、声のデータを読みこみます。使えないときは、端末の声で読みます。</p></article></div>`,{now:'大人の方へのページです',back:home,on:{up:k=>stp(k,1),dn:k=>stp(k,-1)}});
+ <p class="fine">日本語の読み上げは「ぴよよみあげ」を使っています。声は、男性の人物が「やまと」、女性の人物と説明の文が「おねえさん」です。アプリを開いたときに声のデータを読みこみます。用意が間に合わないときや、使えないときは、端末の声で読みます。</p>
+  <p class="fine">chibi-tts / chibi-runtime / chibi-yomi：Copyright 2026 Sakasegawa (simulacra-inc)、Apache License 2.0<br>「おねえさん」の声：chibi-ttsの声の追加機能で学習したモデル。Copyright 2026 Sakasegawa、Apache License 2.0</p>
+  <p class="fine lic"><a href="/tts/LICENSE.txt" target="_blank" rel="noopener">ライセンスの全文</a><a href="/tts/THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener">使っているソフトウェアの一覧</a></p></article></div>`,{now:'大人の方へのページです',back:home,on:{up:k=>stp(k,1),dn:k=>stp(k,-1)}});
   $$('.stp input').forEach(e=>e.addEventListener('change',()=>{const k=e.id.slice(2);setCfg(k,parseInt(e.value.replace(/[０-９]/g,c=>'０１２３４５６７８９'.indexOf(c)),10))}))}
 function setCfg(k,v){const s=SETS.find(x=>x[0]===k);cfg[k]=Number.isFinite(v)?Math.max(s[3],Math.min(s[4],v)):cfg[k];store.set('cfg',cfg);$('#i_'+k).value=cfg[k]}
 const stp=(k,d)=>setCfg(k,cfg[k]+d*SETS.find(x=>x[0]===k)[5]);
@@ -231,12 +234,12 @@ function setTop(){const h=document.documentElement;h.classList.toggle('norb',!ru
 function press(b){audio();
   if(b.id==='back'){SFX.tap();if(!sheet.hidden){if(dk&&dk.after&&!$('.conf'))return;$('.conf')?shActs.no():deskClose()}else backTo&&backTo();return}
   if(b.id==='talk'){SFX.tap();desk(null,null);return}
-  if(b.id==='read'){spk=!spk;store.set('spk',spk);if(!spk)Voice.stop();setTop();SFX.tap();return}
+  if(b.id==='read'){spk=!spk;store.set('spk',spk);if(spk)Voice.load();else Voice.stop();setTop();SFX.tap();return}
   if(b.id==='ruby'){ruby=!ruby;store.set('ruby',ruby);setTop();SFX.tap();return}
   if(b.id==='snd'){soundOn=!soundOn;store.set('sound',soundOn);if(!soundOn)Voice.stop();setTop();SFX.tap();return}
   if(b.id==='help'){SFX.tap();openIntro();return}
   const a=b.dataset.act;if(!a)return;
-  if(a==='spk'){if(b.classList.contains('on')){Voice.stop();return}if(!soundOn){toast('「音なし」になっているよ。上のボタンで変えられるよ。');return}Voice.read([{el:b.nextElementSibling||b,text:P(b.dataset.t)}]);b.classList.add('on');return}
+  if(a==='spk'){if(b.classList.contains('on')){Voice.stop();return}if(!soundOn){toast('「音なし」になっているよ。上のボタンで変えられるよ。');return}const el=b.nextElementSibling||b,m=b.dataset.t.match(/^(「はい、どうしましたか。」)(.*)/);Voice.read(m?[{el,text:P(m[1]),v:'m'},{el,text:P(m[2])}]:[{el,text:P(b.dataset.t),v:b.dataset.v}]);b.classList.add('on');return}
   const set=!intro.hidden&&intro.contains(b)?introActs:sheet.contains(b)?shActs:acts;if(set[a]){if(b.matches('.btn,.card,.gate,.cbtn'))SFX.tap();set[a](b.dataset.arg,b)}}
 document.addEventListener('click',e=>{const b=e.target.closest('button,[data-act]');if(b)press(b)});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('g[data-act]')){e.preventDefault();press(e.target)}});
@@ -247,4 +250,4 @@ let lt=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lt<300
 document.addEventListener('contextmenu',e=>{if(!e.target.matches('input'))e.preventDefault()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)Voice.stop()});
 $('#back').innerHTML=ic('back');$('#help .ibx').innerHTML=ic('help');$('#help .lb').innerHTML=R('説明');$('#talk .ibx').innerHTML=staffFace();$('#talk .lb').innerHTML=R('駅員さんに話す');
-setTop();home();if((()=>{try{return !sessionStorage.getItem('nori5_intro')}catch(e){return true}})())openIntro();
+setTop();home();if(spk)Voice.load();if((()=>{try{return !sessionStorage.getItem('nori5_intro')}catch(e){return true}})())openIntro();
